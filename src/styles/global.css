@@ -64,6 +64,7 @@ h1 {
   font-size: clamp(48px, 6vw, 80px);
   line-height: 1.1;
   letter-spacing: -0.03em;
+  text-shadow: 6px 5px 0 rgba(89, 85, 70, 0.18);
 }
 
 h2 {
@@ -71,12 +72,36 @@ h2 {
   line-height: 1.2;
   letter-spacing: -0.03em;
   font-weight: 500;
+  text-shadow: 4px 4px 0 rgba(89, 85, 70, 0.16);
 }
 
 h3 {
   font-size: 20px;
   line-height: 1.4;
   font-weight: 600;
+  text-shadow: 2px 2px 0 rgba(89, 85, 70, 0.15);
+}
+
+/* Hero H1 ya tiene su risograph echo via ::before — evitar duplicar */
+.hero-animate-2 {
+  text-shadow: none;
+}
+
+/* Secciones oscuras (texto blanco): echo negro para que la profundidad se lea */
+.section_hp-painpoints h1, .section_hp-painpoints h2, .section_hp-painpoints h3,
+.section_hp-services h1, .section_hp-services h2, .section_hp-services h3,
+.section_hp-process h1, .section_hp-process h2, .section_hp-process h3,
+.section_hp-seo-content h1, .section_hp-seo-content h2, .section_hp-seo-content h3,
+.section_hp-cta h1, .section_hp-cta h2, .section_hp-cta h3 {
+  text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.28);
+}
+.section_hp-painpoints h1, .section_hp-services h1,
+.section_hp-process h1, .section_hp-seo-content h1, .section_hp-cta h1 {
+  text-shadow: 6px 5px 0 rgba(0, 0, 0, 0.28);
+}
+.section_hp-painpoints h3, .section_hp-services h3,
+.section_hp-process h3, .section_hp-seo-content h3, .section_hp-cta h3 {
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
 }
 
 /* ========== GROTH-STYLE STRUCTURE ========== */
@@ -1210,8 +1235,20 @@ button[data-open-contact]:hover,
 @media (max-width: 768px) {
   h1 {
     font-size: clamp(36px, 8vw, 48px);
+    text-shadow: 4px 3px 0 rgba(89, 85, 70, 0.16);
   }
   h2 {
     font-size: clamp(28px, 6vw, 36px);
+    text-shadow: 3px 3px 0 rgba(89, 85, 70, 0.15);
+  }
+  h3 {
+    text-shadow: 2px 2px 0 rgba(89, 85, 70, 0.14);
+  }
+  .section_hp-painpoints h1, .section_hp-painpoints h2, .section_hp-painpoints h3,
+  .section_hp-services h1, .section_hp-services h2, .section_hp-services h3,
+  .section_hp-process h1, .section_hp-process h2, .section_hp-process h3,
+  .section_hp-seo-content h1, .section_hp-seo-content h2, .section_hp-seo-content h3,
+  .section_hp-cta h1, .section_hp-cta h2, .section_hp-cta h3 {
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.26);
   }
 }
