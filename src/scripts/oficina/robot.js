@@ -1,0 +1,133 @@
+// @ts-nocheck
+// Robot del escritorio. Es geometría en vivo, no parte de la foto: mira, habla y actúa cada respuesta.
+// Ejes locales: x derecha del visitante, y arriba, z hacia el visitante. Unidades en metros.
+window.crearRobot = function (T, still) {
+  const dim = { value: 1 }, root = new T.Group(), mats = [], lin = c => new T.Color(c).convertSRGBToLinear();
+  const mat = (color, rough = .4, metal = 0, emit = 0) => {
+    const m = new T.MeshStandardMaterial({ color: lin(color), roughness: rough, metalness: metal });
+    if (emit) { m.emissive = lin(color); m.emissiveIntensity = emit }
+    // La página trabaja en valores sRGB; estos materiales calculan en lineal y convierten al final.
+    m.onBeforeCompile = s => { s.uniforms.dim = dim; s.fragmentShader = 'uniform float dim;\n' + s.fragmentShader.replace('#include <colorspace_fragment>',
+      'vec3 q_=gl_FragColor.rgb;q_=q_/(1.+max(vec3(0.),q_-.75)*.8);gl_FragColor.rgb=pow(max(q_,vec3(0.)),vec3(1./2.2))*dim;') };
+    mats.push(m); return m;
+  };
+  // caja redondeada
+  const rb = (w, h, d, r, n = 14) => {
+    const g = new T.BoxGeometry(w, h, d, n, n, n), p = g.attributes.position, N = g.attributes.normal, v = new T.Vector3(), c = new T.Vector3();
+    r = Math.min(r, w / 2, h / 2, d / 2);
+    // reparte los vértices para que las esquinas tengan suficientes caras
+    const rep = (x, s) => { const u = x / (s / 2), a = Math.abs(u), k = s / 2 - r; return Math.sign(u) * (a < .4 ? a / .4 * k : k + r * Math.tan((a - .4) / .6 * Math.PI / 4)) };
+    for (let i = 0; i < p.count; i++) {
+      v.set(rep(p.getX(i), w), rep(p.getY(i), h), rep(p.getZ(i), d));
+      c.set(Math.max(-w / 2 + r, Math.min(w / 2 - r, v.x)), Math.max(-h / 2 + r, Math.min(h / 2 - r, v.y)), Math.max(-d / 2 + r, Math.min(d / 2 - r, v.z)));
+      v.sub(c).normalize(); N.setXYZ(i, v.x, v.y, v.z); p.setXYZ(i, c.x + v.x * r, c.y + v.y * r, c.z + v.z * r);
+    }
+    return g;
+  };
+  const add = (p, g, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); p.add(o); return o };
+  const grp = (p, x = 0, y = 0, z = 0) => { const o = new T.Group(); o.position.set(x, y, z); p.add(o); return o };
+  const white = mat('#efe9df', .3), coral = mat('#c4502f', .42), dark = mat('#17171a', .16), rubber = mat('#2a2828', .7), brass = mat('#d6a862', .22, 1), glow = mat('#ffc27a', .5, 0, 1.3), paper = mat('#f1ece2', .85);
+  const COL = ['#c4502f', '#2f5d8c', '#5d7a3e', '#d9a441', '#7a4a7c']; let ci = 0;
+
+  // sombra de contacto
+  const blob = (s, a) => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), r = x.createRadialGradient(64, 64, 6, 64, 64, 64); r.addColorStop(0, `rgba(18,8,3,${a})`); r.addColorStop(.45, `rgba(18,8,3,${a * .5})`); r.addColorStop(1, 'rgba(18,8,3,0)'); x.fillStyle = r; x.fillRect(0, 0, 128, 128); const m = new T.Mesh(new T.PlaneGeometry(s, s * .8), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = .0012; root.add(m); return m };
+  const sh1 = blob(.42, .5), sh2 = blob(.21, .8);
+
+  const bot = grp(root), hips = grp(bot, 0, .03);
+  for (const s of [-1, 1]) add(bot, rb(.056, .03, .078, .014), rubber, s * .036, .015, .008);
+  const body = add(hips, rb(.138, .118, .108, .044), coral, 0, .068);
+  add(hips, new T.CylinderGeometry(.0235, .0235, .006, 40), brass, 0, .078, .053).rotation.x = Math.PI / 2;
+  const chest = add(hips, new T.CylinderGeometry(.0175, .0175, .008, 40), glow, 0, .078, .0535); chest.rotation.x = Math.PI / 2;
+  add(hips, new T.CylinderGeometry(.019, .023, .03, 32), rubber, 0, .134);
+  const head = grp(hips, 0, .148);
+  add(head, rb(.196, .138, .134, .054, 18), white, 0, .068);
+  add(head, rb(.164, .104, .03, .015, 18), dark, 0, .068, .0575);
+  for (const s of [-1, 1]) { const e = add(head, new T.CylinderGeometry(.026, .029, .016, 40), coral, s * .101, .068); e.rotation.z = -s * Math.PI / 2; add(head, new T.CylinderGeometry(.013, .013, .02, 32), brass, s * .103, .068).rotation.z = Math.PI / 2 }
+  // cara dibujada
+  const fc = document.createElement('canvas'); fc.width = 640; fc.height = 400; const f = fc.getContext('2d'), ft = new T.CanvasTexture(fc); ft.anisotropy = 8;
+  add(head, new T.PlaneGeometry(.15, .09375), new T.MeshBasicMaterial({ map: ft, transparent: true, depthWrite: false }), 0, .068, .0732);
+  let fk = '';
+  const face = (mood, blink, mouth, lx, ly) => {
+    const k = [mood, blink.toFixed(1), mouth.toFixed(1), lx.toFixed(2), ly.toFixed(2)].join(); if (k === fk) return; fk = k;
+    f.clearRect(0, 0, 640, 400); f.fillStyle = f.strokeStyle = '#ffd9a3'; f.shadowColor = '#ff9a3c'; f.shadowBlur = 26; f.lineCap = 'round'; f.lineWidth = 24;
+    const X = 320 + lx * 46, Y = 168 + ly * 30;
+    for (const s of [-1, 1]) {
+      const x = X + s * 128; f.beginPath();
+      if (mood === 'feliz' || (mood === 'guiño' && s > 0)) { f.arc(x, Y + 24, 42, Math.PI * 1.12, Math.PI * 1.88); f.stroke() }
+      else { const h = (mood === 'sorpresa' ? 66 : mood === 'piensa' && s < 0 ? 34 : 54) * Math.max(.09, 1 - blink), w = mood === 'sorpresa' ? 46 : 36; f.ellipse(x, Y, w, h, 0, 0, 7); f.fill() }
+    }
+    f.lineWidth = 15; f.beginPath();
+    if (mouth > .06) { f.ellipse(X, Y + 118, 30, 6 + 25 * mouth, 0, 0, 7); f.fill() }
+    else if (mood === 'piensa') { f.moveTo(X - 24, Y + 116); f.lineTo(X + 30, Y + 108); f.stroke() }
+    else if (mood === 'sorpresa') { f.ellipse(X, Y + 118, 15, 19, 0, 0, 7); f.stroke() }
+    else { f.arc(X, Y + 84, 42, Math.PI * .2, Math.PI * .8); f.stroke() }
+    ft.needsUpdate = true;
+  };
+  // antenas intercambiables
+  const top = grp(head, 0, .134), ANT = [grp(top), grp(top), grp(top)]; let ai = 0;
+  add(ANT[0], new T.CylinderGeometry(.0028, .0036, .05, 12), brass, 0, .022); add(ANT[0], new T.SphereGeometry(.0125, 28, 20), glow, 0, .054);
+  add(ANT[1], new T.CylinderGeometry(.0036, .0036, .034, 12), brass, 0, .016); const helix = grp(ANT[1], 0, .036); for (const s of [0, 1, 2]) { const b = grp(helix); b.rotation.y = s * 2.0944; add(b, rb(.07, .005, .02, .0025, 8), coral, .036).rotation.x = .3 } add(helix, new T.SphereGeometry(.0075, 20, 14), brass);
+  add(ANT[2], new T.CylinderGeometry(.0036, .0036, .026, 12), brass, 0, .012); { const d = add(ANT[2], new T.SphereGeometry(.034, 36, 14, 0, 7, 0, 1.15), mat('#efe9df', .35), 0, .024, .006); d.material.side = T.DoubleSide; d.rotation.x = Math.PI + .95; d.position.set(0, .046, -.008); add(ANT[2], new T.SphereGeometry(.0065, 16, 12), glow, 0, .042, .016) }
+  const ant = i => ANT.forEach((a, j) => a.visible = j === i); ant(0);
+  // brazos: hombro > codo > mano
+  const arm = s => { const a = grp(hips, s * .076, .108), up = add(a, new T.CapsuleGeometry(.0135, .034, 8, 20), white, 0, -.026); add(a, new T.SphereGeometry(.019, 28, 20), rubber); const e = grp(a, 0, -.054); add(e, new T.SphereGeometry(.0145, 24, 16), rubber); add(e, new T.CapsuleGeometry(.0135, .026, 8, 20), white, 0, -.026); const h = add(e, new T.SphereGeometry(.0205, 28, 20), coral, 0, -.056); h.scale.set(1, 1.1, .8); return { a, e, s } };
+  const L = arm(-1), D = arm(1);
+
+  // ---------- utilería que aparece con cada respuesta ----------
+  const label = (txt, w = 512) => { const c = document.createElement('canvas'); c.width = w; c.height = 112; const x = c.getContext('2d'); x.font = '600 50px Figtree,sans-serif'; const tw = x.measureText(txt).width; x.fillStyle = 'rgba(24,17,13,.9)'; x.beginPath(); x.roundRect((w - tw) / 2 - 28, 12, tw + 56, 88, 20); x.fill(); x.fillStyle = '#fff3e2'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, w / 2, 57); const t = new T.CanvasTexture(c); t.anisotropy = 8; const s = new T.Sprite(new T.SpriteMaterial({ map: t, transparent: true, depthTest: false })); s.scale.set(w / 112 * .056, .056, 1); s.renderOrder = 5; return s };
+  const tec = [grp(root), grp(root), grp(root)], cost = grp(root, 0, .125, .16), box = grp(cost);
+  let ready = false;
+  const gear = p => { const s = new T.Shape(), n = 9; for (let i = 0; i < n * 4; i++) { const a = i / (n * 4) * 6.2832, r = i % 4 < 2 ? .036 : .027; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r) } const h = new T.Path(); h.absarc(0, 0, .012, 0, 6.2832, true); s.holes.push(h); const g = new T.ExtrudeGeometry(s, { depth: .012, bevelSize: .0015, bevelThickness: .0015, bevelSegments: 3, curveSegments: 32 }); g.center(); return add(p, g, mat('#e0a24e', .45, .35)) };
+  const props = () => { // se arma cuando la fuente ya cargó
+    ready = true;
+    const POS = [[-.27, .06, .1], [-.47, .1, .0], [-.68, .15, -.08]], TX = ['Automatización simple', 'Desarrollo', 'Infraestructura propia'], up = [.082, .1, .125];
+    tec.forEach((g, i) => { g.position.set(...POS[i]); g.userData = { y: POS[i][1] }; const l = label(TX[i], 640); l.position.y = up[i]; g.add(l) });
+    tec[0].userData.g = gear(tec[0]);
+    { const m = [coral, white, mat('#2f5d8c', .4)];[[-.026, -.024], [.026, -.024], [0, .026]].forEach(([x, y], i) => add(tec[1], rb(.048, .046, .048, .008, 8), m[i], x, y)) }
+    { add(tec[2], rb(.092, .17, .09, .01, 8), dark); for (let i = 0; i < 4; i++) { add(tec[2], rb(.076, .028, .006, .003, 6), rubber, 0, .057 - i * .038, .045); for (let j = 0; j < 3; j++) add(tec[2], new T.SphereGeometry(.0032, 10, 8), glow, -.028 + j * .011, .057 - i * .038, .049) } }
+    add(box, rb(.09, .075, .07, .006, 8), mat('#b98852', .8)); add(box, rb(.0915, .0765, .016, .003, 8), mat('#e9d9ba', .6));
+  };
+  // hoja que sale de la bandeja
+  const note = new T.Group(); { const c = document.createElement('canvas'); c.width = 840; c.height = 600; note.userData.c = c; const t = note.userData.t = new T.CanvasTexture(c); t.anisotropy = 8; const m = new T.Mesh(new T.PlaneGeometry(.35, .25), new T.MeshBasicMaterial({ map: t, side: T.DoubleSide })); note.add(m); root.add(note) }
+  const drawNote = () => { const x = note.userData.c.getContext('2d'); x.fillStyle = '#f4eee2'; x.fillRect(0, 0, 840, 600); x.fillStyle = '#1f3a63'; x.font = '700 76px Caveat,cursive'; x.fillText('Para llevarte:', 60, 110); x.fillStyle = '#33323a'; x.font = '600 64px Caveat,cursive';['una mirada externa', 'de tus procesos'].forEach((s, i) => { const y = 230 + i * 115; x.font = '700 104px Caveat,cursive'; x.fillText(s, 60, y + 40) }); x.strokeStyle = '#b7352a'; x.lineWidth = 9; x.lineCap = 'round'; x.beginPath(); x.moveTo(64, 425); x.quadraticCurveTo(330, 395, 620, 420); x.stroke(); note.userData.t.needsUpdate = true };
+
+  // ---------- actuación ----------
+  const P = { hy: 0, hp: 0, hr: 0, by: 0, jy: 0, la: .16, lf: 0, le: .25, ra: .16, rf: 0, re: .25 }, Q = { ...P };
+  let act = 'nada', t0 = 0, talk = 0, now = 0, blinkAt = 2, look = [0, 0], poke = -9, scope = .5, spin = 0, spinTo = 0;
+  const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) }, back = x => { x = Math.max(0, Math.min(1, x)); const c = 1.7; return x === 0 ? 0 : 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2 };
+  const color = new T.Color(lin(COL[0])), api = {
+    root, body, mats, dim, get act() { return act }, get t() { return now - t0 },
+    height: .4,
+    hacer(a) { if (!ready) { props(); drawNote() } act = a; t0 = now; if (a === 'cambiar' && !still) { setTimeout(() => act === 'cambiar' && api.color(), 700); setTimeout(() => act === 'cambiar' && api.antena(), 1500) } },
+    hablar(v) { talk = v }, mirar(x, y) { look = [x, y] }, alcance(v) { scope = v },
+    toque() { poke = now }, color() { ci = (ci + 1) % COL.length; color.copy(lin(COL[ci])); if (!still) spinTo += Math.PI * 2 }, antena() { ai = (ai + 1) % 3; ant(ai); poke = now },
+    redraw() { if (ready) drawNote() },
+    tick(dt) {
+      now += dt; const t = now - t0, s = Math.sin; let mood = 'normal';
+      const q = Q; q.hy = look[0] * .75; q.hp = look[1] * .4; q.hr = 0; q.by = look[0] * .18; q.jy = 0; q.la = q.ra = .16 + (still ? 0 : .03 * s(now * 1.7)); q.lf = q.rf = 0; q.le = q.re = .25;
+      if (act === 'saluda' && t < 2.6) { q.ra = 2.45; q.re = .5 + .45 * s(t * 11); mood = 'feliz'; q.hr = .1 }
+      if (act === 'sistemas') { q.hy = t < 4.6 ? -.95 : q.hy; q.hp = t < 4.6 ? -.1 : q.hp; q.by = -.3; q.la = 1.62; q.le = .05; if (t > 4.6) mood = 'feliz' }
+      if (act === 'cambiar') { q.la = q.ra = .55 + .1 * s(now * 3); q.le = q.re = 1; mood = t < 2.4 ? 'sorpresa' : 'feliz' }
+      if (act === 'tecnologia') { const i = Math.min(2, Math.floor((t - .3) / .95)); q.hy = t < 3.6 ? -.35 - .22 * Math.max(0, i) : q.hy; q.la = 1.15 + .22 * Math.max(0, i); q.le = .1; mood = t < 3.6 ? 'normal' : 'feliz' }
+      if (act === 'costo') { const w = .2 + scope * .62; q.la = q.ra = w; q.lf = q.rf = -1.12; q.le = q.re = -.1; q.hp = .16; q.hy = look[0] * .25; mood = scope > .75 ? 'sorpresa' : t < 2 ? 'piensa' : 'normal' }
+      if (act === 'nomatch') { if (t < 1.5) { q.la = 1.4; q.hy = -.5 } else { q.ra = 2.45; q.re = .5 + (t < 5 && !still ? .45 * s(t * 10) : 0) } mood = t < 1.5 ? 'normal' : t < 3 ? 'guiño' : 'feliz' }
+      const pk = now - poke; if (pk < .7) { q.jy = .045 * s(pk / .7 * Math.PI); mood = 'sorpresa' }
+      if (talk) { q.hr += .035 * s(now * 5.1); q.hp += .03 * s(now * 7.3) }
+      const k = still ? 1 : 1 - Math.exp(-dt * 9); for (const n in P) P[n] += (q[n] - P[n]) * (n === 'jy' ? 1 : k);
+      spin += (spinTo - spin) * (still ? 1 : 1 - Math.exp(-dt * 7));
+      bot.rotation.y = P.by + spin; bot.position.y = P.jy; const br = still ? 0 : s(now * 2.1) * .0018; hips.position.y = .03 + br; hips.scale.set(1 + P.jy * .6, 1 - P.jy * .5, 1);
+      head.rotation.set(P.hp, P.hy - P.by * .5, P.hr, 'YXZ'); top.rotation.z = (still ? 0 : .06 * s(now * 3.3)) - P.hr;
+      L.a.rotation.set(P.lf, 0, -P.la); D.a.rotation.set(P.rf, 0, P.ra); L.e.rotation.z = -P.le; D.e.rotation.z = P.re; helix.rotation.y += dt * 9;
+      coral.color.lerp(color, still ? 1 : 1 - Math.exp(-dt * 8));
+      const b = 1 - P.jy * 9; sh2.material.opacity = b; sh1.material.opacity = .6 + b * .4;
+      if (now > blinkAt + .16) blinkAt = now + 1.6 + Math.random() * 3.4; const bl = still ? 0 : now > blinkAt ? s((now - blinkAt) / .16 * Math.PI) : 0;
+      face(mood, bl, talk ? Math.max(.08, Math.abs(s(now * 13) * .6 + s(now * 21) * .4)) : 0, Math.max(-1, Math.min(1, P.hy)) * .9, P.hp);
+      glow.emissiveIntensity = 1.3 + (talk ? .5 * Math.abs(s(now * 9)) : 0) + (act === 'sistemas' && t > 1.6 && t < 5 ? 1.2 * Math.abs(s(t * 5)) : 0);
+      // utilería
+      tec.forEach((g, i) => { const v = act === 'tecnologia' ? (still ? 1 : back((t - .3 - i * .95) / .5)) : 0; g.visible = v > .01; g.scale.setScalar(Math.max(.001, v * 1.25)); if (g.visible) { g.position.y = g.userData.y + .03 + (still ? 0 : .006 * s(now * 2 + i)); if (g.userData.g) g.userData.g.rotation.z += dt * 1.4 } });
+      const cv = act === 'costo' ? (still ? 1 : back((t - .15) / .5)) : 0; cost.visible = cv > .01; const z = .6 + scope * 1.7; box.scale.x += (Math.max(.001, cv * z) - box.scale.x) * (still ? 1 : 1 - Math.exp(-dt * 12)); box.scale.y = box.scale.z = box.scale.x; box.rotation.y = still ? .3 : .3 + .15 * s(now * 1.3); cost.position.y = .045 + box.scale.x * .042; cost.position.z = .12 + box.scale.x * .035;
+      const nv = act === 'nomatch' ? (still ? 1 : ease((t - .5) / 1.1)) : 0; note.visible = nv > .001; if (note.visible) { note.position.set(-.44 + .1 * nv, .05 + .19 * nv + (nv === 1 && !still ? .004 * s(now * 1.8) : 0), -.06 + .3 * nv); note.rotation.set(-1.5 * (1 - nv) - .06, .1 * nv, .1 * (1 - nv) + .035); note.scale.setScalar(.75 + .25 * nv) }
+    }
+  };
+  return api;
+};

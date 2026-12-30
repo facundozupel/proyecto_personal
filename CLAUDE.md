@@ -187,6 +187,17 @@ Extrae datos de GSC para `sc-domain:facundogrowth.com` usando cuenta de servicio
 
 ---
 
+## Home: Oficina 3D
+
+La home (`src/pages/index.astro`) es una página HTML completa y, encima, una oficina 3D.
+
+- **Textos**: solo en `src/data/oficina.js` y `index.astro`. El monitor 3D dibuja los mismos. No escribir textos de servicios dentro de los scripts 3D.
+- **3D**: `src/scripts/oficina/` (`inicio.js` decide el modo, `oficina.js` es la escena, `libros.js` y `robot.js` los objetos). Imágenes y libros en `public/oficina/`.
+- **Regla de rastreo**: todo contenido nuevo debe estar en el HTML de `index.astro` como sección con su `h2`. Sin WebGL o sin JavaScript se muestra la página de texto.
+- El sistema visual Groth/Bauhaus de abajo aplica al resto de las páginas, no a la home.
+
+---
+
 ## Sistema Visual — Groth/Bauhaus Design
 
 ### Referencia
