@@ -26,11 +26,11 @@ window.crearRobot = function (T, still) {
   };
   const add = (p, g, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); p.add(o); return o };
   const grp = (p, x = 0, y = 0, z = 0) => { const o = new T.Group(); o.position.set(x, y, z); p.add(o); return o };
-  const white = mat('#efe9df', .3), coral = mat('#c4502f', .42), dark = mat('#17171a', .16), rubber = mat('#2a2828', .7), brass = mat('#d6a862', .22, 1), glow = mat('#ffc27a', .5, 0, 1.3), paper = mat('#f1ece2', .85);
+  const white = mat('#efe9df', .3), coral = mat('#c4502f', .42), dark = mat('#17171a', .16), rubber = mat('#2a2828', .7), brass = mat('#b4b5b9', .22, 1), glow = mat('#ffc27a', .5, 0, 1.3), paper = mat('#f1ece2', .85);
   const COL = ['#c4502f', '#2f5d8c', '#5d7a3e', '#d9a441', '#7a4a7c']; let ci = 0;
 
   // sombra de contacto
-  const blob = (s, a) => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), r = x.createRadialGradient(64, 64, 6, 64, 64, 64); r.addColorStop(0, `rgba(18,8,3,${a})`); r.addColorStop(.45, `rgba(18,8,3,${a * .5})`); r.addColorStop(1, 'rgba(18,8,3,0)'); x.fillStyle = r; x.fillRect(0, 0, 128, 128); const m = new T.Mesh(new T.PlaneGeometry(s, s * .8), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = .0012; root.add(m); return m };
+  const blob = (s, a) => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), r = x.createRadialGradient(64, 64, 6, 64, 64, 64); r.addColorStop(0, `rgba(4,4,5,${a})`); r.addColorStop(.45, `rgba(4,4,5,${a * .5})`); r.addColorStop(1, 'rgba(4,4,5,0)'); x.fillStyle = r; x.fillRect(0, 0, 128, 128); const m = new T.Mesh(new T.PlaneGeometry(s, s * .8), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = .0012; root.add(m); return m };
   const sh1 = blob(.42, .5), sh2 = blob(.21, .8);
 
   const bot = grp(root), hips = grp(bot, 0, .03);
@@ -74,10 +74,10 @@ window.crearRobot = function (T, still) {
   const L = arm(-1), D = arm(1);
 
   // ---------- utilería que aparece con cada respuesta ----------
-  const label = (txt, w = 512) => { const c = document.createElement('canvas'); c.width = w; c.height = 112; const x = c.getContext('2d'); x.font = '600 50px Figtree,sans-serif'; const tw = x.measureText(txt).width; x.fillStyle = 'rgba(24,17,13,.9)'; x.beginPath(); x.roundRect((w - tw) / 2 - 28, 12, tw + 56, 88, 20); x.fill(); x.fillStyle = '#fff3e2'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, w / 2, 57); const t = new T.CanvasTexture(c); t.anisotropy = 8; const s = new T.Sprite(new T.SpriteMaterial({ map: t, transparent: true, depthTest: false })); s.scale.set(w / 112 * .056, .056, 1); s.renderOrder = 5; return s };
+  const label = (txt, w = 512) => { const c = document.createElement('canvas'); c.width = w; c.height = 112; const x = c.getContext('2d'); x.font = '600 50px Figtree,sans-serif'; const tw = x.measureText(txt).width; x.fillStyle = 'rgba(18,19,20,.92)'; x.beginPath(); x.roundRect((w - tw) / 2 - 28, 12, tw + 56, 88, 20); x.fill(); x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, w / 2, 57); const t = new T.CanvasTexture(c); t.anisotropy = 8; const s = new T.Sprite(new T.SpriteMaterial({ map: t, transparent: true, depthTest: false })); s.scale.set(w / 112 * .056, .056, 1); s.renderOrder = 5; return s };
   const tec = [grp(root), grp(root), grp(root)], cost = grp(root, 0, .125, .16), box = grp(cost);
   let ready = false;
-  const gear = p => { const s = new T.Shape(), n = 9; for (let i = 0; i < n * 4; i++) { const a = i / (n * 4) * 6.2832, r = i % 4 < 2 ? .036 : .027; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r) } const h = new T.Path(); h.absarc(0, 0, .012, 0, 6.2832, true); s.holes.push(h); const g = new T.ExtrudeGeometry(s, { depth: .012, bevelSize: .0015, bevelThickness: .0015, bevelSegments: 3, curveSegments: 32 }); g.center(); return add(p, g, mat('#e0a24e', .45, .35)) };
+  const gear = p => { const s = new T.Shape(), n = 9; for (let i = 0; i < n * 4; i++) { const a = i / (n * 4) * 6.2832, r = i % 4 < 2 ? .036 : .027; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r) } const h = new T.Path(); h.absarc(0, 0, .012, 0, 6.2832, true); s.holes.push(h); const g = new T.ExtrudeGeometry(s, { depth: .012, bevelSize: .0015, bevelThickness: .0015, bevelSegments: 3, curveSegments: 32 }); g.center(); return add(p, g, mat('#c9cacd', .45, .35)) };
   const props = () => { // se arma cuando la fuente ya cargó
     ready = true;
     const POS = [[-.27, .06, .1], [-.47, .1, .0], [-.68, .15, -.08]], TX = ['Automatización simple', 'Desarrollo', 'Infraestructura propia'], up = [.082, .1, .125];
@@ -85,7 +85,7 @@ window.crearRobot = function (T, still) {
     tec[0].userData.g = gear(tec[0]);
     { const m = [coral, white, mat('#2f5d8c', .4)];[[-.026, -.024], [.026, -.024], [0, .026]].forEach(([x, y], i) => add(tec[1], rb(.048, .046, .048, .008, 8), m[i], x, y)) }
     { add(tec[2], rb(.092, .17, .09, .01, 8), dark); for (let i = 0; i < 4; i++) { add(tec[2], rb(.076, .028, .006, .003, 6), rubber, 0, .057 - i * .038, .045); for (let j = 0; j < 3; j++) add(tec[2], new T.SphereGeometry(.0032, 10, 8), glow, -.028 + j * .011, .057 - i * .038, .049) } }
-    add(box, rb(.09, .075, .07, .006, 8), mat('#b98852', .8)); add(box, rb(.0915, .0765, .016, .003, 8), mat('#e9d9ba', .6));
+    add(box, rb(.09, .075, .07, .006, 8), mat('#d3d2cf', .8)); add(box, rb(.0915, .0765, .016, .003, 8), mat('#f3f2ef', .6));
   };
   // hoja que sale de la bandeja
   const note = new T.Group(); { const c = document.createElement('canvas'); c.width = 840; c.height = 600; note.userData.c = c; const t = note.userData.t = new T.CanvasTexture(c); t.anisotropy = 8; const m = new T.Mesh(new T.PlaneGeometry(.35, .25), new T.MeshBasicMaterial({ map: t, side: T.DoubleSide })); note.add(m); root.add(note) }
