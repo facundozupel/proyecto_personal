@@ -1,12 +1,8 @@
 // Textos de la oficina. Es la única fuente: la página los escribe como HTML
 // (lo que leen Google y las personas) y el monitor 3D dibuja los mismos.
 
-// Puntos de la escena para los cuadros del panel de método (PZ) y la libreta (LB).
+// Puntos de la escena para los cuadros del panel de método (PZ).
 const PZ = (x, y) => [4.15, 2.38 - (x / 1950 - 0.5) * 1.32, 1.58 - (y / 1350 - 0.5) * 0.92];
-const LB = (x, y) => {
-  const a = (x / 1500 - 0.5) * 0.384, b = (0.5 - y / 1000) * 0.254, c = Math.cos(-0.14), s = Math.sin(-0.14);
-  return [-0.5 + a * c - b * s, 0.63 + a * s + b * c, 0.783];
-};
 
 export const WHATSAPP =
   'https://api.whatsapp.com/send/?phone=56954225275&text=Hola%20Facundo%2C%20vi%20tu%20sitio%20y%20quiero%20conversar%20sobre%20la%20operaci%C3%B3n%20de%20mi%20empresa';
@@ -36,13 +32,13 @@ export const METODO = [
 ];
 
 export const PARA_TI = [
-  { f: [...LB(380, 260), 2, 0.42, 17], t: 'Ya tienes una operación en marcha y herramientas en uso.' },
-  { f: [...LB(380, 495), 2, 0.42, 17], t: 'Quieres escalar sin sumar más complejidad ni más carga manual.' },
-  { f: [...LB(380, 700), 2, 0.42, 17], t: 'Tu equipo está dispuesto a participar en entender y mejorar sus procesos.' },
+  { t: 'Ya tienes una operación en marcha y herramientas en uso.' },
+  { t: 'Quieres escalar sin sumar más complejidad ni más carga manual.' },
+  { t: 'Tu equipo está dispuesto a participar en entender y mejorar sus procesos.' },
 ];
 export const NO_PARA_TI = [
-  { f: [...LB(1130, 260), 2, 0.42, 17], t: 'Buscas un software listo para instalar sin adaptarlo a tu operación.' },
-  { f: [...LB(1130, 495), 2, 0.42, 17], t: 'Esperas una solución sin que tu equipo se involucre.' },
+  { t: 'Buscas un software listo para instalar sin adaptarlo a tu operación.' },
+  { t: 'Esperas una solución sin que tu equipo se involucre.' },
 ];
 
 // a: lo que hace el robot mientras contesta
