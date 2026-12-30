@@ -14,7 +14,7 @@ header{position:sticky;top:0;z-index:5;background:#121314;border-bottom:1px soli
 &.puede:not(.nopuede) #entrar{display:block}
 section{padding:clamp(36px,5vw,72px) max(16px,calc(50vw - 560px));border-bottom:1px solid #2e2e30}
 section>*{max-width:68ch}
-#entrada{min-height:min(720px,88vh);display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,#121314 8%,rgba(22,22,22,.72) 45%,rgba(22,22,22,.12)),url(/oficina/portada.jpg) center/cover}
+#entrada{min-height:min(720px,88vh);display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,#121314 8%,rgba(22,22,22,.72) 45%,rgba(22,22,22,.12)),url(/oficina/fondo.webp) 50% 0/cover}
 h1{font-size:clamp(32px,4.4vw,54px);line-height:1.06;font-weight:600;margin:0 0 16px;max-width:19em;text-wrap:balance}h1 span{display:block;font-size:.42em;line-height:1.3;color:#b9babd;margin-bottom:.6em}
 h2{font-size:clamp(28px,3vw,38px);line-height:1.1;font-weight:600;margin:0 0 20px;text-wrap:balance}
 h3{font-size:20px;line-height:1.3;font-weight:600;margin:22px 0 4px;color:#b9babd}h4{font-size:17px;font-weight:600;margin:14px 0 2px;color:#b9babd}h5{font-size:17px;font-weight:600;margin:12px 0 2px}
@@ -24,8 +24,8 @@ blockquote{margin:0 0 12px;padding:10px 16px;background:#222224;border-radius:8p
 #contacto{background:#1f1f21}
 footer{padding:24px max(16px,calc(50vw - 560px));color:#cbcbcd;font-size:15px}footer a{margin-left:14px}
 @media(min-width:861px){#servicios,#enfoque,#metodo,#preguntas,#casos,#blog{display:grid;grid-template-columns:1fr 1fr;gap:8px 56px;align-items:start}:is(#servicios,#enfoque,#metodo,#preguntas,#casos,#blog)>:is(h2,h2+p,p){grid-column:1/-1}}
-@media(min-width:601px) and (max-width:1439px){#menu{flex-wrap:wrap}}
-@media(max-width:1439px){header{flex-wrap:wrap}#entrar{margin-left:auto}#menu{order:3;width:100%;margin:0}}
+@media(min-width:601px) and (max-width:1599px){#menu{flex-wrap:wrap}}
+@media(max-width:1599px){header{flex-wrap:wrap}#entrar{margin-left:auto}#menu{order:3;width:100%;margin:0}}
 }
 
 /* ---------- Oficina 3D ---------- */
@@ -41,14 +41,14 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-ac
 #hora{position:absolute;top:16px;right:16px;padding:10px 14px;width:224px}
 #hora p{margin:0;display:flex;justify-content:space-between;gap:10px}#hh{font-weight:600;font-variant-numeric:tabular-nums}
 summary{font-size:14px;color:#cbcbcd;cursor:pointer;padding:8px 0 4px}#s{width:100%;height:32px;margin:0;accent-color:#f3f2ef}
-#side{position:absolute;left:16px;top:84px;max-height:calc(100% - 164px);width:min(390px,38vw);padding:22px;overflow-y:auto;background:rgba(19,19,19,.86)}
+#side{position:absolute;left:16px;top:84px;max-height:calc(100% - 164px);width:min(390px,38vw);padding:22px;overflow-y:auto;background:rgba(19,19,19,.95)}
 #side[hidden]{display:none}#side h1{font-size:30px;line-height:1.12;margin:0 0 12px;font-weight:600;text-wrap:balance}#side h2{font-size:25px;line-height:1.15;margin:0 0 12px;font-weight:600;text-wrap:balance}#side h3{font-size:16px;margin:16px 0 3px;font-weight:600;color:#b9babd}#side p{margin:0 0 10px}#side ul{margin:0 0 12px;padding-left:18px}#side li{margin:5px 0}#side ol{margin:0;padding-left:22px}#side ol h3{margin-top:12px}
 #side details{border-top:1px solid #474749}#side summary{font-size:16px;color:#f0f0f2;padding:12px 0;min-height:44px}
 .ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.ac button,.ac a{border:1px solid #6a6b6f;background:none;color:inherit;border-radius:8px;padding:10px 14px;min-height:44px;font-weight:500;text-decoration:none}.ac .p{background:#f3f2ef;border-color:#f3f2ef;color:#161718}
 #marca{position:absolute;left:16px;top:16px;padding:9px 14px;margin:0;line-height:1.25}#marca b{display:block;font-weight:600}#marca span{font-size:14px;color:#cbcbcd}
 #menu{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 #menu a{flex:none;border:0;height:44px;padding:0 14px;font-weight:500}#menu a:first-child{margin-left:auto}#menu a:last-child{margin-right:auto}
-#menu [aria-current=true]{background:#4a4b4f;color:#fff}#menu a:last-child{background:#f3f2ef;color:#161718;font-weight:600}
+#menu [aria-current=true]{background:#4a4b4f;color:#fff}#menu a:last-child{position:sticky;right:0;box-shadow:9px 0 0 8px #141516;background:#f3f2ef;color:#161718;font-weight:600}
 &.en0 #marca,&.en0 #entrada>p,&.en0 #entrada .ac a:not(.p){display:none}
 #side .it h3,#side h3,#side h4{color:#fff}#side .it p,#side section>p,#side li{color:#d3d4d7}#side .it[aria-pressed=true] h3{color:#161718}#side .it[aria-pressed=true] p{color:#3a3b3e}#side #entrada h1 span{color:#b9babd}
 #cap{position:absolute;left:50%;transform:translateX(-50%);bottom:76px;width:min(780px,calc(100% - 24px));padding:14px 16px}
@@ -67,6 +67,7 @@ summary{font-size:14px;color:#cbcbcd;cursor:pointer;padding:8px 0 4px}#s{width:1
 #cap.kb:not(:focus-within){clip-path:inset(50%);pointer-events:none}#side .pr li{margin:4px 0}#side .pr h3{margin-top:12px}#cap.w{width:min(1120px,calc(100% - 24px))}#cap.w .ops{margin-top:0}#cap.l .ops{margin-top:10px;gap:6px}#cap.w.l .ops button{flex-basis:129px;padding:8px 10px}#cap.w .ops button{flex-basis:178px}
 #load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:#121314;padding:24px;text-align:center}
 #load p{margin:0;color:#cbcbcd}#bar{width:220px;height:3px;background:#39393b}#bar b{display:block;height:100%;width:0;background:#f3f2ef}
+@media(max-width:600px){#menu a:last-child{position:static;box-shadow:none}}@media(max-height:480px){#hora{width:112px;top:8px;right:8px;padding:6px 10px}#hora #mm{display:none}}
 @media(max-width:600px){#hora{top:10px;right:10px}#menu{padding:10px}#cap{bottom:66px}#marca{left:10px;top:10px;padding:8px 10px;font-size:15px;max-width:calc(100% - 200px)}#marca span{font-size:13px}#hora{width:166px;padding:8px 10px;font-size:14px}#side{left:10px;right:10px;width:auto;top:auto;bottom:66px;max-height:44%;padding:16px}#side h1{font-size:23px;margin-bottom:8px}#side h2{font-size:21px}}
 #side h1 span{display:block;font-size:16px;line-height:1.3;font-weight:500;color:#b9babd;margin-bottom:8px}
 #side .it{cursor:pointer}#side .it p{margin:0}#side .it h3{margin:0}#side .it[aria-pressed=true] h3{color:#55565a}#side .pr summary h3{display:inline;margin:0;color:inherit;font-weight:400}#side h4{font-size:16px;margin:12px 0 3px;font-weight:600;color:#b9babd}

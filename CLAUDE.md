@@ -194,6 +194,8 @@ La home (`src/pages/index.astro`) es una página HTML completa y, encima, una of
 - **Textos**: solo en `src/data/oficina.js` y `index.astro`. El monitor 3D dibuja los mismos. No escribir textos de servicios dentro de los scripts 3D.
 - **3D**: `src/scripts/oficina/` (`inicio.js` decide el modo, `oficina.js` es la escena, `libros.js` y `robot.js` los objetos). Imágenes y libros en `public/oficina/`.
 - **Regla de rastreo**: todo contenido nuevo debe estar en el HTML de `index.astro` como sección con su `h2`. Sin WebGL o sin JavaScript se muestra la página de texto.
+- **Paleta de la home (grafito)**: fondos `#121314`/`#161718`, blanco `#f3f2ef`, grises neutros. Único acento: el coral del robot. Sin marrones ni ámbar.
+- **Logo y titular**: el logo está modelado en la escena; el titular se dibuja en la caja de luz con el texto del `h1`, así que se cambia solo en `index.astro`.
 - El sistema visual Groth/Bauhaus de abajo aplica al resto de las páginas, no a la home.
 
 ---
