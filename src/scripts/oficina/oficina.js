@@ -175,7 +175,7 @@ function paso(dt){pu+=dt;const s1=(a,b)=>{const x=Math.max(0,Math.min(1,(pu-a)/(
  R.autoClear=false;R.clearDepth();R.render(S2,ojo);R.autoClear=true;if(pu>2.75)llega()}
 function llega(){pu=-1;document.documentElement.classList.add('dentro');S2.traverse(o=>{o.geometry&&o.geometry.dispose()});dirty=true}
 function entra(){if(still||cur!==0||!PU.h){$('load').style.display='none';return llega()}
- pu=0;fov=104;tg={y0:yaw,p0:pit,f0:104,y:yaw,p:pit,f:Z[0].f,t:0,d:3.2};dirty=true;requestAnimationFrame(()=>requestAnimationFrame(()=>$('load').style.display='none'));$('c').addEventListener('pointerdown',()=>{if(pu>=0){if(tg)tg.t=1;llega()}},{once:true})}
+ pu=0;fov=104;tg={y0:yaw,p0:pit,f0:104,y:dir(Z[0].at)[0],p:dir(Z[0].at)[1],f:Z[0].f,t:0,d:3.2};dirty=true;requestAnimationFrame(()=>requestAnimationFrame(()=>$('load').style.display='none'));$('c').addEventListener('pointerdown',()=>{if(pu>=0){if(tg)tg.t=1;llega()}},{once:true})}
 // texto <-> objeto
 let sel_=-1,fsT=0;const itf=j=>{const b=its()[j];return b&&b.dataset.f.split(',').map(Number)};
 function item(j){const B=[...its()];if(j===sel_)return go(cur);quieta();sel_=j;B.forEach((b,i)=>b.setAttribute('aria-pressed',i===j));B[j].scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});const[x,y,z,rx,ry,f]=itf(j),[Y,Q]=dir([x,y,z]),l=LL([x,y,z]);U.f.value.set(l[0],l[1],rx,ry);fsT=1;tg={y0:yaw,p0:pit,f0:fov,y:Y,p:Q,f,t:still?1:0};dirty=true}
