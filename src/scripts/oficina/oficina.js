@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Oficina 3D en primera persona. Usa el HTML que ya trae la página: no crea textos propios de los servicios.
 import { PROBLEMAS as P, PREGUNTAS as RQ } from '../../data/oficina.js';
-const SIZES={noche:186220,crepusculo:195304,manana:189922,dia:190576,atardecer:191018};
+const SIZES={noche:188632,crepusculo:197686,manana:193058,dia:193246,atardecer:193856};
 export async function iniciar(T,falla){
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Zonas. La posición usa las coordenadas de la escena de Blender: x derecha, y fondo, z arriba.
@@ -18,7 +18,7 @@ const Z=[
 {id:'casos',n:'Casos',at:[-1.36,.5,.87],pin:[-1.5,.62,.93],f:ver_(36,20),lib:'casos'},
 {id:'blog',n:'Blog',at:[2.74,3.25,1.2],pin:[2.74,3.25,1.5],f:ver_(21,11),lib:'blog'},
 {id:'juegos',n:'Juegos',at:[3.95,-.62,.9],pin:[3.95,-1.1,1.35],f:innerWidth<600?13:30,g:1,t:'Salta las rocas y mira cuántos metros subes: toca la pantalla o usa la barra espaciadora.'},
-{id:'contacto',n:'Conversemos',k:1,at:[.11,.72,.9],pin:[.165,.8,1.17],f:ver_(32,25)}];
+{id:'contacto',n:'Conversemos',k:1,at:ver_([.05,.72,.91],[.07,.72,.93]),pin:[.165,.8,1.17],f:ver_(26,20)}];
 const irA=id=>go(Z.findIndex(z=>z.id===id)),its=()=>$('side').querySelectorAll('.act .it[data-f]'),prs=()=>$('side').querySelectorAll('#servicios .pr');
 const alto=()=>innerWidth/innerHeight<=1.1,qas=()=>$('side').querySelectorAll('#preguntas .pr');
 const IM=['noche','crepusculo','manana','dia','atardecer'],NM={noche:'Noche',crepusculo:'Crepúsculo',manana:'Mañana',dia:'Día',atardecer:'Atardecer'};

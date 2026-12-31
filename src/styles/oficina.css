@@ -88,10 +88,10 @@ summary{font-size:14px;color:#cbcbcd;cursor:pointer;padding:8px 0 4px}#s{width:1
 #tresd::after{opacity:0;background:linear-gradient(90deg,var(--n) calc(var(--w)*.94),rgba(10,10,11,.8) calc(var(--w)*1.05),rgba(10,10,11,.35) calc(var(--w)*1.17),transparent calc(var(--w)*1.36)),linear-gradient(270deg,rgba(10,10,11,.7),transparent 16%)}
 &.hoja #tresd::after{opacity:1}&:not(.dentro) #tresd::before{opacity:0}
 #side,#marca,#hora,#cap,#menu a{background:none}#side #pie{background:var(--n);box-shadow:0 -14px 16px var(--n)}#hora:has([open]){background:rgba(10,10,11,.92)}
-&.hoja #pins{visibility:hidden}
+&.hoja #pins{display:none}
 .tira{gap:0}#menu a{border-radius:0;color:#b9babd;padding:0 13px;transition:color .2s}#menu a:hover{color:#fff}#menu [aria-current=true]{color:#fff;background:linear-gradient(#f3f2ef,#f3f2ef) 50% 34px/calc(100% - 26px) 1px no-repeat}
 #menu>a{color:#fff;font-weight:600}
 #tresd>#pie{background:#f3f2ef}#tresd>#pie .sig{color:#161718}
-@media(max-width:600px){#tresd::before{background:linear-gradient(180deg,rgba(10,10,11,.85),transparent 130px),linear-gradient(0deg,var(--n) 60px,transparent 190px),radial-gradient(ellipse 100% 70% at 50% 34%,transparent 50%,rgba(10,10,11,.75) 110%)}#tresd::after{display:none}#menu,&.hoja #marca,&.en0 #side,#side{background:rgba(10,10,11,.98)}&.hoja #marca{background:none}#side{padding-top:58px;border-radius:0;mask:linear-gradient(transparent,#000 64px)}#side #vol{margin-top:-8px}#menu a{padding:0 11px}}
+@media(max-width:600px){#tresd::before{background:radial-gradient(210px 120px at 100% 20px,rgba(10,10,11,.96) 40%,transparent),linear-gradient(180deg,rgba(10,10,11,.85),transparent 130px),linear-gradient(0deg,var(--n) 60px,transparent 190px),radial-gradient(ellipse 100% 70% at 50% 34%,transparent 50%,rgba(10,10,11,.75) 110%)}#tresd::after{display:none}#menu,&.hoja #marca,&.en0 #side,#side{background:rgba(10,10,11,.98)}&.hoja #marca{background:none}#side{padding-top:58px;border-radius:0;mask:linear-gradient(transparent,#000 64px)}#side #vol{margin-top:-8px}#menu a{padding:0 11px}#contacto.act{display:flex;flex-direction:column}#contacto>#vol{order:-3}#contacto>h2{order:-2}#contacto>.ac{order:-1;margin:0 0 14px}}
 }
 @keyframes late{50%{transform:scale(1.22)}}@keyframes onda{0%{transform:scale(1);opacity:.85}70%,100%{transform:scale(2.7);opacity:0}}@keyframes nombre{0%,13%,100%{opacity:0}2%,11%{opacity:1}}
