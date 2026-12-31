@@ -51,8 +51,5 @@ export const PREGUNTAS = [
   { q: '¿Qué pasa si no hay match?', a: 'nomatch', r: 'Igual te llevas una mirada externa de tus procesos.' },
 ];
 
-// Los artículos del blog en la home (menú, sección, recorrido y repisa). Con true vuelven a mostrarse.
-export const VER_BLOG = false;
-
-// Libros de la repisa, en orden. El título y la descripción salen de cada artículo del blog.
-export const LIBROS = ['automatizacion-ia-empresas', 'ia-para-vender-mas', 'agentes-ia-guia', 'como-crear-agentes-ia', 'n8n-seo-automatizacion', 'claude-code-routines', 'karpathy-obsidian-claude-code-wiki', 'regulacion-digital-chile-seo'];
+// Los artículos del blog en la home (menú, sección, recorrido y repisa). Con false se ocultan. Cuáles y en qué orden: ARTICULOS, en blog.js.
+export const VER_BLOG = true;

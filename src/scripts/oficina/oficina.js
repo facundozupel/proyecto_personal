@@ -1,5 +1,6 @@
 // @ts-nocheck
 // Oficina 3D en primera persona. Usa el HTML que ya trae la página: no crea textos propios de los servicios.
+import { ARTICULOS } from '../../data/blog.js';
 import { PROBLEMAS as P, PREGUNTAS as RQ, VER_BLOG } from '../../data/oficina.js';
 const SIZES={noche:188304,crepusculo:197372,manana:192984,dia:193114,atardecer:193238};
 export async function iniciar(T,falla){
@@ -16,7 +17,7 @@ const Z=[
 {id:'preguntas',n:'Preguntas',bot:1,at:[-.98,.8,.95],pin:[-.98,.8,1.2],f:ver_(36,26)},
 {id:'quien-soy',n:'Quién soy',at:[4.15,.92,1.5],pin:[4.05,.92,2.3],f:38},
 {id:'casos',n:'Casos',at:[-1.36,.5,.87],pin:[-1.5,.62,.93],f:ver_(36,20),lib:'casos'},
-...VER_BLOG?[{id:'blog',n:'Blog',at:[2.74,3.25,1.2],pin:[2.74,3.25,1.5],f:ver_(21,11),lib:'blog'}]:[],
+...VER_BLOG?[{id:'blog',n:'Blog',at:[2.61,3.25,1.2],pin:[2.61,3.25,1.5],f:ver_(21,11),lib:'blog'}]:[],
 {id:'contacto',n:'Conversemos',k:1,at:ver_([.05,.72,.91],[.07,.72,.93]),pin:[.165,.8,1.17],f:ver_(26,20)}];
 const irA=id=>go(Z.findIndex(z=>z.id===id)),its=()=>$('side').querySelectorAll('.act .it[data-f]'),prs=()=>$('side').querySelectorAll('#servicios .pr');
 const alto=()=>innerWidth/innerHeight<=1.1,qas=()=>$('side').querySelectorAll('#preguntas .pr');
@@ -82,7 +83,7 @@ const LZ={noche:['#fff1e4',1.25,'#5a6ea8',.12,.9],crepusculo:['#fbeeea',1.3,'#a8
 // El robot recibe la luz y los reflejos de la misma foto que lo rodea.
 let ek='',pm=null;function envi(a,b,k){const n=k<.5?a:b,q=LZ[a],w=LZ[b],L=(x,y)=>x+(y-x)*k;key.color.set(q[0]).lerp(new T.Color(w[0]),k).convertSRGBToLinear();key.intensity=L(q[1],w[1]);win.color.set(q[2]).lerp(new T.Color(w[2]),k).convertSRGBToLinear();win.intensity=L(q[3],w[3]);bot.mats.forEach(m=>m.envMapIntensity=1.5*L(q[4],w[4]));if(n===ek)return;ek=n;
  const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d'),im=got[n].image;x.translate(0,512);x.scale(1,-1);x.filter='blur(10px)';x.drawImage(im,-40,-20,1104,552);x.filter='none';x.drawImage(im,512-284,114,569,284);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.mapping=T.EquirectangularReflectionMapping;pm=pm||new T.PMREMGenerator(R);const e=pm.fromEquirectangular(t).texture;t.dispose();bot.mats.forEach(m=>{m.envMap=e;m.needsUpdate=true})}
-const LB_=crearLibros({blog:VER_BLOG,T,S,V,still,cam,vf:()=>vf(),ensucia:()=>{dirty=true}});LB_.alIr=()=>irA('contacto');
+const LB_=crearLibros({blog:VER_BLOG?ARTICULOS:[],T,S,V,still,cam,vf:()=>vf(),ensucia:()=>{dirty=true}});LB_.alIr=()=>irA('contacto');
 // Caja de luz del muro: el titular de la página, el mismo del HTML.
 const lc=document.createElement('canvas');lc.width=1790;lc.height=1270;const lt=new T.CanvasTexture(lc);lt.anisotropy=8;
 {const m=new T.Mesh(new T.PlaneGeometry(1.79,1.27),new T.MeshBasicMaterial({map:lt,transparent:true,depthWrite:false}));m.position.copy(V([-2.33,3.112,2.07]));m.renderOrder=-1;S.add(m)}

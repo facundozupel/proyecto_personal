@@ -16,7 +16,8 @@ casos:[
  ['nutricion','App con asistente para una consulta de nutrición','#e4e3e0','#1c1c1e',.25,.007,'IA aplicada'],
  ['recambios','+560.000 € para un ecommerce de recambios','#d6d5d2','#1c1c1e',.25,.007,'Ecommerce'],
  ['moda','Tráfico x5 para una marca de moda','#c8c7c4','#1c1c1e',.25,.007,'Ecommerce']]};
-if(!blog)D.blog=[];
+// Solo los artículos publicados, en su orden. Uno nuevo necesita su título y color en la lista de arriba.
+D.blog=blog.map(s=>D.blog.find(b=>b[0]===s)).filter(Boolean);
 const cvs=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c};
 const tex=c=>{const t=new T.CanvasTexture(c);t.anisotropy=8;return t};
 const lineas=(x,t,w)=>{const r=[''];t.split(' ').forEach(p=>{const n=(r[r.length-1]+' '+p).trim();if(x.measureText(n).width>w&&r[r.length-1])r.push(p);else r[r.length-1]=n});return r};
@@ -40,7 +41,7 @@ const todos=Object.entries(D).flatMap(([zona,l])=>l.map((a,j)=>{const o={zona,j,
   o.B={p:V([cx,cy,.762+o.h/2]),q:Q(0,yaw,0).multiply(Q(-.1,0,0)).multiply(Q(0,-Math.PI/2,0))};
   o.f=new T.Mesh(new T.PlaneGeometry(.24,.12),new T.MeshBasicMaterial({map:sombra,transparent:true,depthWrite:false,opacity:0}));o.f.position.copy(V([cx,cy+.02,.7615]));o.f.rotation.set(-Math.PI/2,0,yaw);S.add(o.f)}
  return o}));
-if(blog){const w=bx-2.475+.1,m=new T.Mesh(new T.PlaneGeometry(w,.36),new T.MeshBasicMaterial({map:sombra,transparent:true,depthWrite:false,opacity:.75}));m.position.copy(V([2.475+(w-.1)/2,3.46,1.27]));m.renderOrder=-1;S.add(m)}
+if(D.blog.length){const w=bx-2.475+.1,m=new T.Mesh(new T.PlaneGeometry(w,.36),new T.MeshBasicMaterial({map:sombra,transparent:true,depthWrite:false,opacity:.75}));m.position.copy(V([2.475+(w-.1)/2,3.46,1.27]));m.renderOrder=-1;S.add(m)}
 // Luz: la misma de cada hora; al acercarse a la cámara, el libro queda a plena luz para leerse.
 const LZ={noche:[.66,.655,.65],crepusculo:[.7,.7,.72],manana:[.88,.88,.88],dia:[.88,.91,.94],atardecer:[.8,.77,.75]};let tono=new T.Color(1,1,1),dim=1;
 const pinta=o=>o.m.forEach(m=>{const k=o.v,b=m.userData.b+(1-m.userData.b)*k;m.color.copy(m.userData.base);const f=(1-(1-dim)*(1-k))*b;m.color.r*=f*(tono.r+(1-tono.r)*k);m.color.g*=f*(tono.g+(1-tono.g)*k);m.color.b*=f*(tono.b+(1-tono.b)*k)});
@@ -76,7 +77,7 @@ const css=document.createElement('style');css.textContent=`
 #lector p{margin:0 0 .8em;orphans:2;widows:2}#lector ul,#lector ol{margin:0 0 .9em;padding-left:1.2em}#lector li{margin:.3em 0}#lector a{color:#a8481f;text-underline-offset:2px}
 #lector blockquote{margin:0 0 .9em;padding:.7em 1em;background:#e5e5e7;border-radius:8px}#lector blockquote p:last-child{margin:0}
 #lector img{display:block;width:100%;height:auto;max-height:calc(var(--ch)*.6);object-fit:contain;border-radius:6px;margin:0 0 .9em;break-inside:avoid}
-#lector table{width:100%;border-collapse:collapse;font-size:.86em;line-height:1.35;margin:0 0 1em;hyphens:auto}#lector tr{break-inside:avoid}#lector th,#lector td{text-align:left;vertical-align:top;padding:.45em .5em .45em 0;border-bottom:1px solid #cbcbcd}#lector th{font-weight:600}
+#lector table{width:100%;border-collapse:collapse;font-size:.86em;line-height:1.35;margin:0 0 1em;hyphens:manual;break-inside:avoid}#lector tr{break-inside:avoid}#lector th,#lector td{text-align:left;vertical-align:top;padding:.45em .5em .45em 0;border-bottom:1px solid #cbcbcd}#lector th{font-weight:600}
 #lector pre{background:#202022;color:#eaeaec;padding:.8em;border-radius:6px;font-size:.76em;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 1em;hyphens:none}#lector code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;hyphens:none}#lector :not(pre)>code{background:#e5e5e7;padding:.05em .3em;border-radius:4px}
 #lector .fe{color:#69696b;font-size:.9em}#lector .ba{font-size:1.1em}#lector .caps{list-style:none;padding:0;margin:0}#lector .caps li{margin:0}#lector .caps button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #cbcbcd;padding:.55em 0;line-height:1.3;color:inherit;hyphens:manual}#lector .caps button:hover{color:#a8481f}#lector .caps span{flex:none;color:#69696b;font-variant-numeric:tabular-nums}
 #lector .fin{break-inside:avoid;margin-top:1.6em;padding-top:1em;border-top:1px solid #cbcbcd}#lector .fin button,#lector .fin a{display:inline-flex;align-items:center;min-height:44px;padding:0 1em;border-radius:8px;margin:0 6px 8px 0;font-weight:500;text-decoration:none}#lector .fin button{background:#a8481f;color:#fff;border:0}#lector .fin a{border:1px solid #6a6b6f;color:inherit}
@@ -106,7 +107,7 @@ function mide(){M=medidas();const fs=Math.max(15,Math.min(18,M.W*.0345)),mx=Math
  const w=M.uno?M.W:M.W*2;lib.classList.toggle('uno',M.uno);lib.style.width=w+'px';lib.style.height=M.H+'px';lib.style.margin=`${-M.H/2+M.cy}px 0 0 ${-w/2}px`}
 function pagina(){const v=DE.querySelector('.v');DE.classList.remove('tp','gu','bl','no');v.style.transform='none';N=Math.max(1,Math.round((v.scrollWidth+M.gap)/(M.cw+M.gap)));const x0=v.getBoundingClientRect().left;caps=[...v.querySelectorAll('h2')].map(h=>Math.max(0,Math.round((h.getBoundingClientRect().left-x0)/(M.cw+M.gap))));L.querySelectorAll('.v').forEach(q=>q.querySelectorAll('.caps span').forEach((s,i)=>s.textContent=(caps[i]??0)+1))}
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-function llena(b){let h;if(!b)h=`<h1>No se pudo abrir</h1><p>Revisa tu conexión, cierra y vuelve a intentarlo.</p>`;else{const t=[...b.h.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map(m=>m[1]);h=`<h1>${esc(b.t)}</h1><p class="fe">${esc(b.k)}</p><p class="ba">${esc(b.d)}</p>${t.length>3&&!b.caso?`<h3>Capítulos</h3><ol class="caps">${t.map((x,i)=>`<li><button data-cap="${i}">${x}<span></span></button></li>`).join('')}</ol><div style="break-after:column"></div>`:''}${b.h}<div class="fin"><p>¿Te pasa algo parecido en tu operación?</p><button data-ir>Conversemos</button>${b.u?`<a href="${b.u}" target="_blank" rel="noopener">${b.caso?'Leer el caso completo':'Ver en el blog'}</a>`:''}</div>`}
+function llena(b){let h;if(!b)h=`<h1>No se pudo abrir</h1><p>Revisa tu conexión, cierra y vuelve a intentarlo.</p>`;else{const t=[...b.h.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map(m=>m[1]);h=`<h1>${esc(b.t)}</h1><p class="fe">${esc(b.k)}</p><p class="ba">${esc(b.d)}</p>${b.e||''}${t.length>3&&!b.caso&&!b.e?`<h3>Capítulos</h3><ol class="caps">${t.map((x,i)=>`<li><button data-cap="${i}">${x}<span></span></button></li>`).join('')}</ol><div style="break-after:column"></div>`:''}${b.h}<div class="fin"><p>¿Te pasa algo parecido en tu operación?</p><button data-ir>Conversemos</button>${b.u?`<a href="${b.u}" target="_blank" rel="noopener">${b.caso?'Leer el caso completo':'Ver en el blog'}</a>`:''}</div>`}
  L.querySelectorAll('.v').forEach(v=>v.innerHTML=h)}
 const cache={};const trae=s=>cache[s]=cache[s]||fetch(`/oficina/libros/${s}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete cache[s];return null});
 let foco=null;
