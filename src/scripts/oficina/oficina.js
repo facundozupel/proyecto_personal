@@ -128,7 +128,7 @@ const dir=p=>{const d=V(p).sub(eye);return[Math.atan2(-d.x,-d.z),Math.atan2(d.y,
 const vf=()=>{const a=innerWidth/innerHeight,h=Math.max(fov,.1);return a>=1.1?Math.min(74,2*Math.atan(Math.tan(h*rad/2)/a)/rad):Math.min(cur===0?84:74,2*Math.atan(Math.tan(Math.min(h,64)*rad/2)/Math.max(a,.62))/rad)};
 const lim=()=>{const v=vf(),hh=Math.atan(Math.tan(v*rad/2)*innerWidth/innerHeight)/rad,Y=Math.max(0,99-hh-3)*rad;const c=Math.max(0,49.5-v/2-(hh>30?3:0))*rad;const sx=Math.atan(Math.abs(ox)/innerHeight*2*Math.tan(v*rad/2)),sy=Math.atan(Math.abs(oy)/innerHeight*2*Math.tan(v*rad/2));yaw=Math.max(-Y,Math.min(Math.max(0,Y-sx),yaw));pit=Math.max(Math.min(0,-c+sy),Math.min(c,pit))};
 let listo_=false;
-function go(i){if(i<0)return;quieta();cur=i;const z=Z[i],[y,p]=dir(z.at);tg={y0:yaw,p0:pit,f0:fov,y,p,f:z.f,t:still?1:0};dirty=true;sel_=-1;fsT=0;[...$('menu').children].forEach((b,j)=>{const es=b.hash==='#'+z.id;b.setAttribute('aria-current',es);if(es)requestAnimationFrame(()=>{const m=$('menu');m.scrollTo({left:b.offsetLeft-m.clientWidth/2+b.offsetWidth/2,behavior:still?'auto':'smooth'})})});
+function go(i){if(i<0)return;quieta();cur=i;const z=Z[i],[y,p]=dir(z.at);tg={y0:yaw,p0:pit,f0:fov,y,p,f:z.f,t:still?1:0};dirty=true;sel_=-1;fsT=0;$('menu').querySelectorAll('a').forEach((b,j)=>{const es=b.hash==='#'+z.id;b.setAttribute('aria-current',es);if(es)requestAnimationFrame(()=>{for(const m of[$('menu'),$('menu').firstElementChild])m.scrollTo({left:b.offsetLeft-m.clientWidth/2+b.offsetWidth/2,behavior:still?'auto':'smooth'})})});
  document.documentElement.classList.toggle('en0',i===0);const ver=i?!z.g:alto();if(i===0&&!ver)$('live').textContent=document.querySelector('#entrada h1').textContent;$('side').hidden=!ver;$('side').querySelectorAll('section').forEach(q=>q.classList.toggle('act',q.id===z.id));$('side').scrollTop=0;its().forEach(b=>b.setAttribute('aria-pressed',false));if(i===1)prs().forEach((d,j)=>{d.open=j===sel});if(listo_&&location.hash!==(i?'#'+z.id:''))history.pushState(null,'',i?'#'+z.id:location.pathname);offs();$('cap').hidden=!z.g;$('ct').textContent=z.t||'';LB_.zona(z.lib);if(!z.bot){bot.hacer('nada');rq=-1}else qas().forEach(d=>d.open=false);if(z.bot)ask(-1);sigue_(z,ver);offs()}
 // Recorrido: un solo botón lleva a la sección siguiente, y se ubica donde se está leyendo.
 const RUTA=['entrada','servicios','enfoque','metodo','para-quien','preguntas','quien-soy','casos','blog','contacto'];
@@ -140,15 +140,17 @@ function sigue_(z,panel){const k=RUTA.indexOf(z.id),U_=RUTA.length-1,n=RUTA[k<0?
 // Entrada: la puerta se abre, se cruza el umbral y la vista se amplía.
 // La puerta es otra escena, en metros, que se dibuja sobre la oficina con su propia cámara: así se camina de verdad.
 const S2=new T.Scene(),ojo=new T.PerspectiveCamera(30,1,.02,20),PU={};let pu=-1;
-async function puerta(){const L=new T.TextureLoader(),[muro,luz,hoja]=await Promise.all(['muro','luz','hoja'].map(n=>L.loadAsync('/oficina/puerta-'+n+'.webp')));
+async function puerta(){const L=new T.TextureLoader(),[muro,luz,giro]=await Promise.all(['muro','luz','giro'].map(n=>L.loadAsync('/oficina/puerta-'+n+'.webp')));
  const pl=(map,z)=>{const m=new T.Mesh(new T.PlaneGeometry(6.71,3.05),new T.MeshBasicMaterial({map,transparent:true}));m.position.set(0,1.075,z);S2.add(m);return m};pl(muro,0).renderOrder=2;PU.luz=pl(luz,.001);PU.luz.renderOrder=3;
- const gr=new T.MeshBasicMaterial({color:'#1b1c1e'}),h=new T.Mesh(new T.BoxGeometry(1.12,2.36,.045),[gr,gr,gr,gr,new T.MeshBasicMaterial({map:hoja}),gr]);h.position.set(.56,1.18,-.0225);PU.h=new T.Group();PU.h.position.set(-.56,0,-.1);PU.h.add(h);S2.add(PU.h)}
-function paso(dt){pu+=dt;const s1=(a,b)=>{const x=Math.max(0,Math.min(1,(pu-a)/(b-a)));return x*x*x*(x*(6*x-15)+10)};PU.h.rotation.y=s1(.25,1.75)*84*rad;PU.luz.material.opacity=s1(.35,1.3);
- const w=innerWidth,h=innerHeight,H=Math.max(h,w*.455);ojo.position.set(0,1.5,5-6.6*s1(.9,3.2));ojo.aspect=w/h;ojo.fov=2*Math.atan(3.05*h/H/10)/rad;ojo.setViewOffset(w,h,0,.1393*H,w,h);ojo.updateProjectionMatrix();
- R.autoClear=false;R.clearDepth();R.render(S2,ojo);R.autoClear=true;if(pu>2.75)llega()}
-function llega(){pu=-1;document.documentElement.classList.add('dentro');S2.traverse(o=>{o.geometry&&o.geometry.dispose()});dirty=true}
+ // El giro son 36 cuadros renderizados (9 x 4) con transparencia: detrás se ve la oficina real.
+ giro.generateMipmaps=false;giro.minFilter=T.LinearFilter;giro.repeat.set(1/9,1/4);PU.h=pl(giro,.002);PU.h.scale.set(.16364,.7586,1);PU.h.position.y=1.075+3.05*(.5-.08422-.3793);PU.h.renderOrder=4;cuadro(0)}
+function cuadro(n){PU.h.material.map.offset.set(n%9/9,1-(Math.floor(n/9)+1)/4)}
+function paso(dt){pu+=dt;const s1=(a,b)=>{const x=Math.max(0,Math.min(1,(pu-a)/(b-a)));return x*x*x*(x*(6*x-15)+10)};cuadro(Math.max(0,Math.min(35,Math.floor((pu-.2)*20))));PU.luz.material.opacity=s1(.5,1.7);
+ const w=innerWidth,h=innerHeight,H=Math.max(h,w*.455);ojo.position.set(0,1.5,5-6.6*s1(1.1,3.4));ojo.aspect=w/h;ojo.fov=2*Math.atan(3.05*h/H/10)/rad;ojo.setViewOffset(w,h,0,.1393*H,w,h);ojo.updateProjectionMatrix();
+ R.autoClear=false;R.clearDepth();R.render(S2,ojo);R.autoClear=true;if(pu>2.95)llega()}
+function llega(){pu=-1;document.documentElement.classList.add('dentro');S2.traverse(o=>{if(o.geometry){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}});dirty=true}
 function entra(){if(still||cur!==0||!PU.h){$('load').style.display='none';return llega()}
- pu=0;fov=104;tg={y0:yaw,p0:pit,f0:104,y:dir(Z[0].at)[0],p:dir(Z[0].at)[1],f:Z[0].f,t:0,d:3.2};dirty=true;requestAnimationFrame(()=>requestAnimationFrame(()=>$('load').style.display='none'));$('c').addEventListener('pointerdown',()=>{if(pu>=0){if(tg)tg.t=1;llega()}},{once:true})}
+ pu=0;fov=104;tg={y0:yaw,p0:pit,f0:104,y:dir(Z[0].at)[0],p:dir(Z[0].at)[1],f:Z[0].f,t:0,d:3.4};dirty=true;requestAnimationFrame(()=>requestAnimationFrame(()=>$('load').style.display='none'));$('c').addEventListener('pointerdown',()=>{if(pu>=0){if(tg)tg.t=1;llega()}},{once:true})}
 // texto <-> objeto
 let sel_=-1,fsT=0;const itf=j=>{const b=its()[j];return b&&b.dataset.f.split(',').map(Number)};
 function item(j){const B=[...its()];if(j===sel_)return go(cur);quieta();sel_=j;B.forEach((b,i)=>b.setAttribute('aria-pressed',i===j));B[j].scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});const[x,y,z,rx,ry,f]=itf(j),[Y,Q]=dir([x,y,z]),l=LL([x,y,z]);U.f.value.set(l[0],l[1],rx,ry);fsT=1;tg={y0:yaw,p0:pit,f0:fov,y:Y,p:Q,f,t:still?1:0};dirty=true}
@@ -157,7 +159,7 @@ const onBot=()=>ray.intersectObject(bot.root,true).length>0;
 let ox=0,oy=0,tx_=0,ty_=0;const offs=()=>{const b=$('side').getBoundingClientRect(),on=!$('side').hidden;tx_=on&&innerWidth>600?-b.right/2:0;ty_=on&&innerWidth<=600?(innerHeight-b.top)/2-24:0;if(still){ox=tx_;oy=ty_}dirty=true};
 let rt=-1;function run(i){sel=i;step=still?3:-1;rt=still?-1:0;const d=prs()[i];if(d){d.open=true;d.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})}draw()}
 // El menú ya viene en el HTML como enlaces a cada sección; solo se suma el juego, que existe en 3D.
-{const b=document.createElement('a');b.className='g';b.href='#juegos';b.textContent='Juegos';$('menu').insertBefore(b,$('menu').lastElementChild)}
+{const b=document.createElement('a');b.className='g';b.href='#juegos';b.textContent='Juegos';$('menu').firstElementChild.append(b)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const i=Z.findIndex(z=>'#'+z.id===a.getAttribute('href'));if(i>=0){e.preventDefault();go(i)}});
 // Atrás del navegador: con un libro abierto lo cierra; si no, vuelve a la sección anterior.
 addEventListener('popstate',()=>{if(LB_.activo){history.pushState(null,'','#'+Z[cur].id);document.querySelector('#lector .ce').click();return}const i=location.hash?Z.findIndex(z=>'#'+z.id===location.hash):0;if(i>=0&&i!==cur)go(i)});

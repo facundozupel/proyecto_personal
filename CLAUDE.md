@@ -196,7 +196,7 @@ La home (`src/pages/index.astro`) es una página HTML completa y, encima, una of
 - **Regla de rastreo**: todo contenido nuevo debe estar en el HTML de `index.astro` como sección con su `h2`. Sin WebGL o sin JavaScript se muestra la página de texto.
 - **Paleta de la home (grafito)**: fondos `#121314`/`#161718`, blanco `#f3f2ef`, grises neutros. Único acento: el coral del robot. Sin marrones ni ámbar.
 - **Logo y titular**: el logo está modelado en la escena; el titular se dibuja en la caja de luz con el texto del `h1`, así que se cambia solo en `index.astro`.
-- **Puerta**: mientras carga se ve cerrada (CSS, `#load`); al terminar la abre `puerta()/paso()` en `oficina.js` con las mismas imágenes `puerta-*.webp`. No aparece con enlace directo a una sección ni con movimiento reducido.
+- **Puerta**: mientras carga se ve cerrada (CSS, `#load`); al terminar la abre `puerta()/paso()` en `oficina.js` con `puerta-muro/luz.webp` y `puerta-giro.webp` (36 cuadros renderizados en Blender, 9 x 4). Lleva un cartel "OPEN", sin el nombre. No aparece con enlace directo a una sección ni con movimiento reducido.
 - **Lectura**: todos los textos se leen en la hoja lateral (`#side`; en celular, abajo). Los objetos 3D acompañan: el monitor muestra los pasos, el robot demuestra la respuesta, y casos y artículos abren su carpeta o libro. No volver a poner textos largos en los objetos.
 - **Recorrido**: `RUTA` en `oficina.js` define el orden de lectura de los botones "Anterior" y "Siguiente". "Toda la oficina" vuelve a la vista completa. Cada sección deja una entrada en el historial: el atrás del navegador recorre las secciones o cierra el libro abierto.
 - El sistema visual Groth/Bauhaus de abajo aplica al resto de las páginas, no a la home.
