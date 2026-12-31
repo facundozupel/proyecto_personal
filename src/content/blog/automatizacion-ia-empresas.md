@@ -28,7 +28,7 @@ Conviene separar tres niveles, porque no cuestan ni exigen lo mismo:
 | **Regla con IA** | Sigue pasos fijos, pero en uno de ellos la IA lee o clasifica. | Llega un correo, la IA detecta si es un reclamo y lo deriva. |
 | **Agente de IA** | Recibe un objetivo y decide qué pasos dar con las herramientas que le diste. | Le preguntas por un pedido, revisa dos sistemas y te responde. |
 
-Mientras más abajo en la tabla, más cosas puede resolver y más control necesita. Por eso conviene usar **el nivel más simple que resuelva el problema**.
+Mientras más abajo en la tabla, más cosas puede resolver y más control necesita. Por eso conviene usar **el nivel más simple que resuelva el problema**. Si te interesa el último, aquí explico [cuándo sirve un agente de IA](/blog/agentes-ia-guia).
 
 ## ¿Qué procesos conviene automatizar primero?
 
@@ -76,7 +76,7 @@ Depende del problema, y por eso se elige al final. Esta guía sirve para orienta
 | Si necesitas | Mira primero |
 |---|---|
 | **Mover datos entre dos programas** | Las integraciones que ya traen esos programas |
-| **Conectar varios programas con reglas** | Herramientas como n8n, Make o Zapier |
+| **Conectar varios programas con reglas** | Herramientas como [n8n](/blog/n8n-seo-automatizacion), Make o Zapier |
 | **Leer correos o documentos** | Las mismas, con un paso de IA |
 | **Consultar información propia en lenguaje simple** | Un asistente conectado a tus datos |
 | **Algo muy específico de tu operación** | Desarrollo a medida |
