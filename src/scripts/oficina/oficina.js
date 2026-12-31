@@ -18,7 +18,7 @@ const Z=[
 {id:'quien-soy',n:'Quién soy',at:[4.15,.92,1.5],pin:[4.05,.92,2.3],f:38},
 {id:'casos',n:'Casos',at:[-1.36,.5,.87],pin:[-1.5,.62,.93],f:ver_(36,20),lib:'casos'},
 ...VER_BLOG?[{id:'blog',n:'Blog',at:[2.61,3.25,1.2],pin:[2.61,3.25,1.5],f:ver_(21,11),lib:'blog'}]:[],
-{id:'contacto',n:'Conversemos',k:1,at:ver_([.05,.72,.91],[.07,.72,.93]),pin:[.165,.8,1.17],f:ver_(26,20)}];
+{id:'contacto',n:'Conversemos',k:1,at:ver_([.015,.72,.91],[.035,.72,.93]),pin:[.122,.8,1.17],f:ver_(26,20)}];
 const irA=id=>go(Z.findIndex(z=>z.id===id)),its=()=>$('side').querySelectorAll('.act .it[data-f]'),prs=()=>$('side').querySelectorAll('#servicios .pr');
 const alto=()=>innerWidth/innerHeight<=1.1,qas=()=>$('side').querySelectorAll('#preguntas .pr');
 const IM=['noche','crepusculo','manana','dia','atardecer'],NM={noche:'Noche',crepusculo:'Crepúsculo',manana:'Mañana',dia:'Día',atardecer:'Atardecer'};
@@ -152,7 +152,7 @@ let sel_=-1,fsT=0;const itf=j=>{const b=its()[j];return b&&b.dataset.f.split(','
 function item(j){const B=[...its()];if(j===sel_)return go(cur);quieta();sel_=j;B.forEach((b,i)=>b.setAttribute('aria-pressed',i===j));B[j].scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});const[x,y,z,rx,ry,f]=itf(j),[Y,Q]=dir([x,y,z]),l=LL([x,y,z]);U.f.value.set(l[0],l[1],rx,ry);fsT=1;tg={y0:yaw,p0:pit,f0:fov,y:Y,p:Q,f,t:still?1:0};dirty=true}
 const under=()=>{const d=ray.ray.direction,l=Math.atan2(d.x,-d.z)/rad,b=Math.asin(d.y)/rad;let r=-1;$('side').hidden||its().forEach((_,j)=>{const f=itf(j),q=LL(f);if(Math.abs(l-q[0])<f[3]&&Math.abs(b-q[1])<f[4]&&(r<0||f[3]<itf(r)[3]))r=j});return r};
 // Mate y termo: están en la foto; esta caja los hace tocables.
-const mio=new T.Mesh(new T.BoxGeometry(.36,.36,.34));mio.position.copy(V([.11,.71,.94]));mio.updateMatrixWorld();
+const mio=new T.Mesh(new T.BoxGeometry(.36,.36,.34));mio.position.copy(V([.07,.71,.94]));mio.updateMatrixWorld();
 const onBot=()=>ray.intersectObject(bot.root,true).length>0;
 let ox=0,oy=0,tx_=0,ty_=0;const offs=()=>{const b=$('side').getBoundingClientRect(),on=!$('side').hidden;tx_=on&&innerWidth>600?-b.right/2:0;ty_=on&&innerWidth<=600?(innerHeight-b.top)/2-24:0;if(still){ox=tx_;oy=ty_}dirty=true};
 function run(i){sel=i;elige();$('live').textContent=P[i].q;draw();offs()}
