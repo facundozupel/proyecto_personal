@@ -7,16 +7,16 @@ import PostHog from '../components/posthog.astro';
 import nutricion from '../../public/oficina/libros/nutricion.json';
 import recambios from '../../public/oficina/libros/recambios.json';
 import moda from '../../public/oficina/libros/moda.json';
-import { PROBLEMAS, ENFOQUE, METODO, PARA_TI, NO_PARA_TI, PREGUNTAS, LIBROS, WHATSAPP, LINKEDIN } from '../data/oficina.js';
+import { PROBLEMAS, ENFOQUE, METODO, PARA_TI, NO_PARA_TI, PREGUNTAS, LIBROS, VER_BLOG, WHATSAPP, LINKEDIN } from '../data/oficina.js';
 import '../styles/oficina.css';
 
 const url = 'https://facundogrowth.com/';
 const title = 'Consultoría de IA para empresas y automatización | Facundo Zupel';
 const description = 'Consultoría de IA aplicada para empresas en Chile. Conecto tus herramientas, automatizo procesos y dejo soluciones que tu propio equipo puede entender y ajustar.';
-const posts = await getCollection('blog', ({ data }) => !data.draft);
+const posts = VER_BLOG ? await getCollection('blog', ({ data }) => !data.draft) : [];
 const libros = LIBROS.map((s) => posts.find((p) => p.slug === s)).filter((p) => p !== undefined);
 const casos = [recambios, moda].map((c) => ({ ...c, u: new URL(c.u).pathname }));
-const menu = [['entrada', 'Entrada'], ['servicios', '¿Te identificas?'], ['enfoque', 'Enfoque'], ['metodo', 'Cómo trabajo'], ['para-quien', 'Para quién'], ['preguntas', 'Preguntas'], ['quien-soy', 'Quién soy'], ['casos', 'Casos'], ['blog', 'Blog'], ['contacto', 'Conversemos']];
+const menu = [['entrada', 'Entrada'], ['servicios', '¿Te identificas?'], ['enfoque', 'Enfoque'], ['metodo', 'Cómo trabajo'], ['para-quien', 'Para quién'], ['preguntas', 'Preguntas'], ['quien-soy', 'Quién soy'], ['casos', 'Casos'], ...(VER_BLOG ? [['blog', 'Blog']] : []), ['contacto', 'Conversemos']];
 const persona = { '@type': 'Person', '@id': url + '#facundo', name: 'Facundo Zupel', url, jobTitle: 'Consultor de IA aplicada para empresas', sameAs: [LINKEDIN], knowsAbout: ['Inteligencia artificial aplicada', 'Automatización de procesos', 'Agentes de IA', 'Integración de ERP y CRM', 'Desarrollo a medida'] };
 const schema = {
   '@context': 'https://schema.org',
@@ -118,11 +118,11 @@ if(ok&&t!=='texto'&&!(n&&n.saveData))document.documentElement.classList.add('of'
 {casos.map((c) => <article><h3><a href={c.u}>{c.t}</a></h3><p>{c.d}</p></article>)}
 </section>
 
-<section id="blog">
+{VER_BLOG && <section id="blog">
 <h2>Blog</h2>
 {libros.map((p) => <article><h3><a href={`/blog/${p.slug}`}>{p.data.title}</a></h3><p>{p.data.description}</p></article>)}
 <p><a href="/blog">Ver todos los artículos</a></p>
-</section>
+</section>}
 
 <section id="contacto">
 <h2>Primero vemos si hay un buen match</h2>

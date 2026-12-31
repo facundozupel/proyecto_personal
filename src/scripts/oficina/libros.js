@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Libros del blog y carpetas de casos. En la repisa y en el escritorio son objetos 3D; al elegir uno,
 // vuela hasta quedar frente a la cámara y ahí lo reemplaza un libro de la página, con texto real y hojas que se pasan.
-window.crearLibros=function({T,S,V,still,cam,vf,ensucia}){
+window.crearLibros=function({blog,T,S,V,still,cam,vf,ensucia}){
 const A=.68; // ancho/alto de una hoja
 const D={blog:[
  ['automatizacion-ia-empresas','Automatización con IA para empresas','#eceae7','#1c1c1e',.27,.074],
@@ -16,6 +16,7 @@ casos:[
  ['nutricion','App con asistente para una consulta de nutrición','#e4e3e0','#1c1c1e',.25,.007,'IA aplicada'],
  ['recambios','+560.000 € para un ecommerce de recambios','#d6d5d2','#1c1c1e',.25,.007,'Ecommerce'],
  ['moda','Tráfico x5 para una marca de moda','#c8c7c4','#1c1c1e',.25,.007,'Ecommerce']]};
+if(!blog)D.blog=[];
 const cvs=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c};
 const tex=c=>{const t=new T.CanvasTexture(c);t.anisotropy=8;return t};
 const lineas=(x,t,w)=>{const r=[''];t.split(' ').forEach(p=>{const n=(r[r.length-1]+' '+p).trim();if(x.measureText(n).width>w&&r[r.length-1])r.push(p);else r[r.length-1]=n});return r};
@@ -39,7 +40,7 @@ const todos=Object.entries(D).flatMap(([zona,l])=>l.map((a,j)=>{const o={zona,j,
   o.B={p:V([cx,cy,.762+o.h/2]),q:Q(0,yaw,0).multiply(Q(-.1,0,0)).multiply(Q(0,-Math.PI/2,0))};
   o.f=new T.Mesh(new T.PlaneGeometry(.24,.12),new T.MeshBasicMaterial({map:sombra,transparent:true,depthWrite:false,opacity:0}));o.f.position.copy(V([cx,cy+.02,.7615]));o.f.rotation.set(-Math.PI/2,0,yaw);S.add(o.f)}
  return o}));
-{const w=bx-2.475+.1,m=new T.Mesh(new T.PlaneGeometry(w,.36),new T.MeshBasicMaterial({map:sombra,transparent:true,depthWrite:false,opacity:.75}));m.position.copy(V([2.475+(w-.1)/2,3.46,1.27]));m.renderOrder=-1;S.add(m)}
+if(blog){const w=bx-2.475+.1,m=new T.Mesh(new T.PlaneGeometry(w,.36),new T.MeshBasicMaterial({map:sombra,transparent:true,depthWrite:false,opacity:.75}));m.position.copy(V([2.475+(w-.1)/2,3.46,1.27]));m.renderOrder=-1;S.add(m)}
 // Luz: la misma de cada hora; al acercarse a la cámara, el libro queda a plena luz para leerse.
 const LZ={noche:[.66,.655,.65],crepusculo:[.7,.7,.72],manana:[.88,.88,.88],dia:[.88,.91,.94],atardecer:[.8,.77,.75]};let tono=new T.Color(1,1,1),dim=1;
 const pinta=o=>o.m.forEach(m=>{const k=o.v,b=m.userData.b+(1-m.userData.b)*k;m.color.copy(m.userData.base);const f=(1-(1-dim)*(1-k))*b;m.color.r*=f*(tono.r+(1-tono.r)*k);m.color.g*=f*(tono.g+(1-tono.g)*k);m.color.b*=f*(tono.b+(1-tono.b)*k)});

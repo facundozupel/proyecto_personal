@@ -202,6 +202,7 @@ La home (`src/pages/index.astro`) es una página HTML completa y, encima, una of
 - **Lectura**: todos los textos se leen en la hoja lateral (`#side`; en celular, abajo). Los objetos 3D acompañan: el monitor elige el problema y la hoja muestra solo su contenido (sin repetir el título ni la lista), el robot demuestra la respuesta, y casos y artículos abren su carpeta o libro. No volver a poner textos largos en los objetos.
 - **Mi enfoque**: la cámara queda fija en el robot y cada idea tiene su escena (`ESC` en `robot.js`, elegida por el campo `a` de `ENFOQUE`). La idea activa va en blanco y el resto en gris, sin cajas.
 - **Recorrido**: `RUTA` en `oficina.js` define el orden de lectura de los botones "Anterior" y "Siguiente". "Toda la oficina" vuelve a la vista completa. Cada sección deja una entrada en el historial: el atrás del navegador recorre las secciones o cierra el libro abierto.
+- **Blog oculto en la home**: `VER_BLOG` en `src/data/oficina.js`. Con `false` no hay menú, sección, paso del recorrido ni libros en la repisa; con `true` vuelven. Los artículos siguen publicados en `/blog`.
 - El sistema visual Groth/Bauhaus de abajo aplica al resto de las páginas, no a la home.
 
 ---
