@@ -2,6 +2,7 @@
 // Home: una página HTML completa. La oficina 3D se enciende encima (src/scripts/oficina) y muestra
 // estas mismas secciones. Sin WebGL, sin JavaScript o para un buscador, queda la página de texto.
 export const prerender = true;
+import Logo from '../components/Logo.astro';
 import { getCollection } from 'astro:content';
 import PostHog from '../components/posthog.astro';
 import nutricion from '../../public/oficina/libros/nutricion.json';
@@ -40,7 +41,7 @@ const schema = {
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="Facundo Zupel" />
 <meta name="theme-color" content="#121314" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
 <meta property="og:type" content="website" /><meta property="og:url" content={url} /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:image" content={url + 'oficina/portada.jpg'} /><meta property="og:site_name" content="Facundo Zupel" /><meta property="og:locale" content="es_CL" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="alternate" type="application/rss+xml" title="Blog de Facundo Zupel" href="/rss.xml" />
@@ -62,7 +63,7 @@ if(ok&&t!=='texto'&&!(n&&n.saveData))document.documentElement.classList.add('of'
 </head>
 <body>
 <header>
-<p id="marca" class="g"><b>Facundo Zupel</b><span>Applied AI para escalar tu negocio</span></p>
+<p id="marca" class="g"><Logo /><b>Facundo Zupel</b><span>Applied AI para escalar tu negocio</span></p>
 <nav id="menu" aria-label="Secciones"><div class="tira">{menu.slice(0, -1).map(([id, n]) => <a class="g" href={'#' + id}>{n}</a>)}</div><a class="g" href="#contacto">Conversemos</a></nav>
 <button id="entrar" type="button">Entrar a la oficina 3D</button>
 </header>

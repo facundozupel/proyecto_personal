@@ -36,7 +36,7 @@ export interface OrganizationSchemaData {
 export const DEFAULT_ORGANIZATION: OrganizationSchemaData = {
   name: 'Facundo Zupel - Consultor de Organic Growth',
   url: 'https://facundogrowth.com', // TODO: Update with actual domain
-  logo: 'https://facundogrowth.com/logo.png', // TODO: Update with actual logo
+  logo: 'https://facundogrowth.com/logo.png',
   sameAs: [
     'https://www.linkedin.com/in/facundo-zupel-b7513916a/',
     'https://twitter.com/facundozupel', // TODO: Update with actual Twitter

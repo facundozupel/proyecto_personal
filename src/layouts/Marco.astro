@@ -1,5 +1,6 @@
 ---
 // Página clara para leer, con la cabecera de la home. La usan los artículos y la lista del blog.
+import Logo from '../components/Logo.astro';
 import PostHog from '../components/posthog.astro';
 import '../styles/lectura.css';
 interface Props { title: string; description: string; robots?: string; image?: string; tipo?: string }
@@ -18,7 +19,7 @@ const img = new URL(image, Astro.site).href;
 <meta name="robots" content={robots} />
 <meta name="author" content="Facundo Zupel" />
 <meta name="theme-color" content="#121314" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
 <meta property="og:type" content={tipo} /><meta property="og:url" content={url} /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:image" content={img} /><meta property="og:site_name" content="Facundo Zupel" /><meta property="og:locale" content="es_CL" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="alternate" type="application/rss+xml" title="Blog de Facundo Zupel" href="/rss.xml" />
@@ -33,7 +34,7 @@ const img = new URL(image, Astro.site).href;
 </head>
 <body>
 <a class="salto" href="#texto">Ir al texto</a>
-<header class="cab"><a class="marca" href="/"><b>Facundo Zupel</b><span>Applied AI para escalar tu negocio</span></a><a class="conv" href="/#contacto" data-track="contact_anchor" data-source="article_header">Conversemos</a></header>
+<header class="cab"><a class="marca" href="/"><Logo /><b>Facundo Zupel</b><span>Applied AI para escalar tu negocio</span></a><a class="conv" href="/#contacto" data-track="contact_anchor" data-source="article_header">Conversemos</a></header>
 <main id="texto"><slot /></main>
 <footer class="pie"><a href="/">Volver al inicio</a><a href="/blog">Blog</a><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a></footer>
 </body>
