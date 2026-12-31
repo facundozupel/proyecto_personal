@@ -202,7 +202,7 @@ La home (`src/pages/index.astro`) es una página HTML completa y, encima, una of
 - **Lectura**: todos los textos se leen en la hoja lateral (`#side`; en celular, abajo). Los objetos 3D acompañan: el monitor elige el problema y la hoja muestra solo su contenido (sin repetir el título ni la lista), el robot demuestra la respuesta, y casos y artículos abren su carpeta o libro. No volver a poner textos largos en los objetos.
 - **Mi enfoque**: la cámara queda fija en el robot y cada idea tiene su escena (`ESC` en `robot.js`, elegida por el campo `a` de `ENFOQUE`). La idea activa va en blanco y el resto en gris, sin cajas.
 - **Recorrido**: `RUTA` en `oficina.js` define el orden de lectura de los botones "Anterior" y "Siguiente". "Toda la oficina" vuelve a la vista completa. Cada sección deja una entrada en el historial: el atrás del navegador recorre las secciones o cierra el libro abierto.
-- **Blog oculto en la home**: `VER_BLOG` en `src/data/oficina.js`. Con `false` no hay menú, sección, paso del recorrido ni libros en la repisa; con `true` vuelven. Los artículos siguen publicados en `/blog`.
+- **Blog oculto en la home**: `VER_BLOG` en `src/data/oficina.js`. Con `false` no hay menú, sección, paso del recorrido ni libros en la repisa; con `true` vuelven. Aparte, `src/data/blog.js` decide qué artículos existen en `/blog`.
 - El sistema visual Groth/Bauhaus de abajo aplica al resto de las páginas, no a la home.
 
 ---
@@ -379,7 +379,13 @@ Redirects activos (ver `astro.config.mjs`):
 - El `robots.txt` en `public/` ya referencia `sitemap-index.xml`
 - **No es necesario editar el sitemap manualmente** — solo hacer build después de crear/eliminar páginas
 
-### Features del Blog
+### Artículos visibles y hoja de lectura
+- **`src/data/blog.js`**: `ARTICULOS` son los publicados y `CASOS` los que solo se abren desde la home. El resto queda guardado en `src/content/blog/` y su dirección redirige a `/blog` con un 302 temporal.
+- **Hoja de lectura**: `src/layouts/Lectura.astro` + `src/styles/lectura.css`, en la paleta de la home. La usan artículos y casos. `BlogPostLayout.astro` (diseño anterior) ya no se usa; no importarlo junto a esta, porque arrastra `global.css`.
+- **Cómo se escribe un artículo**: 4 a 6 minutos de lectura, `resumen` de 3 frases en el frontmatter, un `h2` por pregunta del lector, párrafos de hasta 3 líneas, tabla solo para comparar y tuteo como en la home. Sin cifras ni casos que no se puedan respaldar.
+- Los `.json` de `public/oficina/libros/` son copias del texto anterior: regenerar el del artículo antes de activar `VER_BLOG`.
+
+### Features del Blog (diseño anterior)
 - **Blog index** (`/blog`): featured posts (top 5 por GSC+Clarity), filtro por categoría (IA en SEO / Todo sobre SEO), búsqueda por texto
 - **Blog posts**: copy-to-clipboard en bloques de código, CTA inline contextual inyectado después del 3er H2, related posts con score por tags/categoría
 - **RSS CTA**: en blog index y footer de cada post, promoviendo suscripción via RSS

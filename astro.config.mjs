@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'url';
 
 import react from '@astrojs/react';
@@ -8,6 +9,17 @@ import vercel from '@astrojs/vercel';
 
 import tailwindcss from '@tailwindcss/vite';
 
+import { ARTICULOS, CASOS } from './src/data/blog.js';
+
+// Artículos guardados pero sin publicar: su dirección lleva al blog mientras tanto.
+const ocultos = Object.fromEntries(
+  readdirSync(new URL('./src/content/blog', import.meta.url))
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => f.slice(0, -3))
+    .filter((s) => ![...ARTICULOS, ...CASOS].includes(s))
+    .map((s) => [`/blog/${s}`, { status: /** @type {const} */ (302), destination: '/blog' }])
+);
+
 // https://astro.build/config
 export default defineConfig({
   // Site URL (required for schema markup and canonical URLs)
@@ -15,6 +27,7 @@ export default defineConfig({
   trailingSlash: 'never',
 
   redirects: {
+    ...ocultos,
     '/blog/caso-exito-endado-seo': '/blog/caso-exit-seo-recambios-auto',
     '/blog/consultor-seo-para-pymes': '/',
     '/consultor-seo-chile': '/',

@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { publicado } from '../data/blog.js';
 import { Container } from '@/components/ui';
 
 interface Props {
@@ -9,7 +10,7 @@ interface Props {
 
 const { slugs, title = 'Artículos relacionados' } = Astro.props;
 
-const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const allPosts = await getCollection('blog', publicado);
 const posts = slugs
   .map((slug) => {
     const post = allPosts.find((p) => p.id.replace(/\.md$/, '') === slug);

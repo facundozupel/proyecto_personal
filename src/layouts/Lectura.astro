@@ -1,0 +1,69 @@
+---
+// Hoja de lectura de un artículo: título, lo esencial, índice y texto. Nada más compite con la lectura.
+import Marco from './Marco.astro';
+import YouTubeEmbed from '../components/blog/YouTubeEmbed.astro';
+import { generateBlogPostSchemaTag, generateFAQPageSchemaTag, parseFAQsFromMarkdown } from '../utils/schema';
+import { WHATSAPP } from '../data/oficina.js';
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+interface Props { post: CollectionEntry<'blog'>; slug: string; headings: MarkdownHeading[] }
+const { post, slug, headings } = Astro.props;
+const d = post.data;
+const indice = headings.filter((h) => h.depth === 2);
+const minutos = Math.max(1, Math.round(post.body.replace(/<(style|script|svg)[\s\S]*?<\/\1>|<[^>]+>/g, ' ').trim().split(/\s+/).length / 200));
+const fecha = new Intl.DateTimeFormat('es-CL', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(d.date);
+const schema = generateBlogPostSchemaTag({ headline: d.title, description: d.description, author: d.author, datePublished: d.date.toISOString().split('T')[0], url: new URL(`/blog/${slug}`, Astro.site).href, slug, tags: d.tags ?? [], image: d.image });
+const faq = generateFAQPageSchemaTag(parseFAQsFromMarkdown(post.body));
+---
+<Marco title={`${d.title} | Facundo Zupel`} description={d.description} robots={d.robots} image={d.image} tipo="article">
+<Fragment slot="head" set:html={schema} />
+{faq && <Fragment slot="head" set:html={faq} />}
+<article class="lect" data-slug={slug} data-cat={d.category}>
+<div class="alto">
+<h1>{d.title}</h1>
+<p class="baj">{d.description}</p>
+<p class="meta">{d.author} · <time datetime={d.date.toISOString()}>{fecha}</time> · {minutos} min de lectura</p>
+</div>
+{indice.length > 2 && <nav class="ind" aria-label="En este artículo"><details open><summary>En este artículo</summary><ol>{indice.map((h) => <li><a href={'#' + h.slug}>{h.text}</a></li>)}</ol></details></nav>}
+<div class="txt">
+{d.resumen && <section class="res" aria-label="Lo esencial"><h2>Lo esencial</h2><ul>{d.resumen.map((x) => <li>{x}</li>)}</ul></section>}
+{d.youtubeId && <YouTubeEmbed videoId={d.youtubeId} title={d.title} />}
+<slot />
+<aside class="fin"><h2>¿Te pasa algo parecido en tu operación?</h2><p>Cuéntame cómo trabajas hoy y vemos si te puedo ayudar.</p><a href={WHATSAPP} data-track="whatsapp" data-source="article_end">Conversemos por WhatsApp</a></aside>
+</div>
+</article>
+<script>
+  const art = document.querySelector<HTMLElement>('.lect')!;
+  const mide = (e: string, p = {}) => (window as any).posthog?.capture?.(e, { slug: art.dataset.slug, category: art.dataset.cat, ...p });
+  // En pantallas angostas el índice parte cerrado, para llegar antes al texto.
+  const caja = art.querySelector<HTMLDetailsElement>('.ind details');
+  const ancho = matchMedia('(min-width:1000px)');
+  const acomoda = () => { if (caja) caja.open = ancho.matches; };
+  acomoda(); ancho.addEventListener('change', acomoda);
+  // El índice marca la parte que se está leyendo.
+  const enl = [...art.querySelectorAll<HTMLAnchorElement>('.ind a')];
+  const tit = enl.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!);
+  const hitos = [25, 50, 75, 100];
+  let pide = false;
+  const alMover = () => {
+    pide = false;
+    const total = document.documentElement.scrollHeight - innerHeight;
+    let n = -1; tit.forEach((t, i) => { if (t.getBoundingClientRect().top < innerHeight * .3) n = i; });
+    if (total > 0 && scrollY >= total - 2) n = tit.length - 1;
+    enl.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    if (scrollY > 0) while (hitos.length && scrollY / total * 100 >= hitos[0] - .5) mide('blog_scroll_depth', { depth_percent: hitos.shift() });
+  };
+  addEventListener('scroll', () => { if (!pide) { pide = true; requestAnimationFrame(alMover); } }, { passive: true });
+  alMover();
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLElement>('[data-track]');
+    if (a) mide(a.dataset.track === 'whatsapp' ? 'whatsapp_clicked' : 'contact_anchor_clicked', { source: a.dataset.source });
+  });
+  // Los bloques de código se pueden copiar.
+  art.querySelectorAll('pre').forEach((pre) => {
+    const b = document.createElement('button'), c = document.createElement('div');
+    b.type = 'button'; b.textContent = 'Copiar'; c.className = 'cod'; pre.replaceWith(c); c.append(pre, b);
+    b.onclick = async () => { await navigator.clipboard.writeText(pre.textContent ?? ''); b.textContent = 'Copiado'; setTimeout(() => (b.textContent = 'Copiar'), 1800); };
+  });
+</script>
+</Marco>

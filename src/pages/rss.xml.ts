@@ -1,20 +1,21 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
+import { enLista } from '../data/blog.js';
 import type { APIContext } from 'astro';
 
 export const prerender = true;
 
 export async function GET(context: APIContext) {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getCollection('blog', enLista);
 
   const sortedPosts = posts.sort(
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
   );
 
   return rss({
-    title: 'Blog | Facundo Zupel - Organic Growth y Automatizaciones',
+    title: 'Blog | Facundo Zupel - IA aplicada para empresas',
     description:
-      'Artículos sobre crecimiento orgánico, automatizaciones, SEO, IA y estrategias de marketing digital.',
+      'Artículos sobre automatización e IA aplicada para empresas.',
     site: context.site!.toString(),
     items: sortedPosts.map((post) => ({
       title: post.data.title,

@@ -7,13 +7,14 @@ import PostHog from '../components/posthog.astro';
 import nutricion from '../../public/oficina/libros/nutricion.json';
 import recambios from '../../public/oficina/libros/recambios.json';
 import moda from '../../public/oficina/libros/moda.json';
+import { enLista } from '../data/blog.js';
 import { PROBLEMAS, ENFOQUE, METODO, PARA_TI, NO_PARA_TI, PREGUNTAS, LIBROS, VER_BLOG, WHATSAPP, LINKEDIN } from '../data/oficina.js';
 import '../styles/oficina.css';
 
 const url = 'https://facundogrowth.com/';
 const title = 'Consultoría de IA para empresas y automatización | Facundo Zupel';
 const description = 'Consultoría de IA aplicada para empresas en Chile. Conecto tus herramientas, automatizo procesos y dejo soluciones que tu propio equipo puede entender y ajustar.';
-const posts = VER_BLOG ? await getCollection('blog', ({ data }) => !data.draft) : [];
+const posts = VER_BLOG ? await getCollection('blog', enLista) : [];
 const libros = LIBROS.map((s) => posts.find((p) => p.slug === s)).filter((p) => p !== undefined);
 const casos = [recambios, moda].map((c) => ({ ...c, u: new URL(c.u).pathname }));
 const menu = [['entrada', 'Entrada'], ['servicios', '¿Te identificas?'], ['enfoque', 'Enfoque'], ['metodo', 'Cómo trabajo'], ['para-quien', 'Para quién'], ['preguntas', 'Preguntas'], ['quien-soy', 'Quién soy'], ['casos', 'Casos'], ...(VER_BLOG ? [['blog', 'Blog']] : []), ['contacto', 'Conversemos']];
