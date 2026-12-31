@@ -199,7 +199,7 @@ La home (`src/pages/index.astro`) es una página HTML completa y, encima, una of
 - **Objetos propios**: el mate y el termo de Facundo están en la foto del escritorio (mosaico `*-m.webp` a 100 px por grado) y son la vista de "Conversemos". Son la excepción a la paleta.
 - **Logo y titular**: el logo está modelado en la escena; el titular se dibuja en la caja de luz con el texto del `h1`, así que se cambia solo en `index.astro`.
 - **Puerta**: mientras carga se ve cerrada (CSS, `#load`); al terminar la abre `puerta()/paso()` en `oficina.js` con `puerta-muro/luz.webp` y `puerta-giro.webp` (36 cuadros renderizados en Blender, 9 x 4). Lleva un cartel "OPEN", sin el nombre. No aparece con enlace directo a una sección ni con movimiento reducido.
-- **Lectura**: todos los textos se leen en la hoja lateral (`#side`; en celular, abajo). Los objetos 3D acompañan: el monitor muestra los pasos, el robot demuestra la respuesta, y casos y artículos abren su carpeta o libro. No volver a poner textos largos en los objetos.
+- **Lectura**: todos los textos se leen en la hoja lateral (`#side`; en celular, abajo). Los objetos 3D acompañan: el monitor elige el problema y la hoja muestra solo su contenido (sin repetir el título ni la lista), el robot demuestra la respuesta, y casos y artículos abren su carpeta o libro. No volver a poner textos largos en los objetos.
 - **Recorrido**: `RUTA` en `oficina.js` define el orden de lectura de los botones "Anterior" y "Siguiente". "Toda la oficina" vuelve a la vista completa. Cada sección deja una entrada en el historial: el atrás del navegador recorre las secciones o cierra el libro abierto.
 - El sistema visual Groth/Bauhaus de abajo aplica al resto de las páginas, no a la home.
 
