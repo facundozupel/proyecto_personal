@@ -9,7 +9,7 @@ const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:
 // Todas muestran su sección en la hoja. En pantallas anchas la hoja va al lado y el objeto necesita más aire.
 const lado=innerWidth>600,ver_=(a,b)=>lado?a:b;
 const Z=[
-{id:'entrada',n:'Entrada',at:innerWidth/innerHeight>1.1?[-.62,3.2,1.42]:[.3,3.2,1.6],f:90},
+{id:'entrada',n:'Entrada',at:innerWidth/innerHeight>1.1?[-.62,3.2,1.42]:[.3,3.2,1.6],f:97},
 {id:'servicios',n:'¿Te identificas?',k:1,at:[.72,.88,1.0],pin:[.72,.88,1.35],f:ver_(35,27)},
 {id:'enfoque',n:'Enfoque',ideas:1,at:ver_([-1.2,.9,.93],[-1.12,.85,.9]),pin:[-2.42,2.85,1.2],f:ver_(38,30)},
 {id:'metodo',n:'Cómo trabajo',at:[4.15,2.38,1.55],pin:[4.1,2.38,2.2],f:28},
@@ -121,7 +121,7 @@ const got={};async function light(){const[a,b,k]=pick(nowMs()),key=a+b;const h=w
 // ---------- cámara ----------
 let dirty=true,yaw=0,pit=0,fov=78,tg=null,cur=-1;
 const dir=p=>{const d=V(p).sub(eye);return[Math.atan2(-d.x,-d.z),Math.atan2(d.y,Math.hypot(d.x,d.z))]};
-const vf=()=>{const a=innerWidth/innerHeight,h=Math.max(fov,.1);return a>=1.1?Math.min(74,2*Math.atan(Math.tan(h*rad/2)/a)/rad):Math.min(cur===0?84:74,2*Math.atan(Math.tan(Math.min(h,64)*rad/2)/Math.max(a,.62))/rad)};
+const vf=()=>{const a=innerWidth/innerHeight,h=Math.max(fov,.1);return a>=1.1?Math.min(74,2*Math.atan(Math.tan(h*rad/2)/a)/rad):Math.min(cur===0?90:74,2*Math.atan(Math.tan(Math.min(h,64)*rad/2)/Math.max(a,.62))/rad)};
 const lim=()=>{const v=vf(),hh=Math.atan(Math.tan(v*rad/2)*innerWidth/innerHeight)/rad,Y=Math.max(0,99-hh-3)*rad;const c=Math.max(0,49.5-v/2-(hh>30?3:0))*rad;const sx=Math.atan(Math.abs(ox)/innerHeight*2*Math.tan(v*rad/2)),sy=Math.atan(Math.abs(oy)/innerHeight*2*Math.tan(v*rad/2));yaw=Math.max(-Y,Math.min(Math.max(0,Y-sx),yaw));pit=Math.max(Math.min(0,-c+sy),Math.min(c,pit))};
 let listo_=false;
 function go(i){if(i<0)return;quieta();cur=i;const z=Z[i],[y,p]=dir(z.at);tg={y0:yaw,p0:pit,f0:fov,y,p,f:z.f,t:still?1:0};dirty=true;sel_=-1;fsT=0;$('menu').querySelectorAll('a').forEach((b,j)=>{const es=b.hash==='#'+z.id;b.setAttribute('aria-current',es);if(es)requestAnimationFrame(()=>{for(const m of[$('menu'),$('menu').firstElementChild])m.scrollTo({left:b.offsetLeft-m.clientWidth/2+b.offsetWidth/2,behavior:still?'auto':'smooth'})})});
@@ -142,7 +142,7 @@ async function puerta(){const L=new T.TextureLoader(),[muro,luz,giro]=await Prom
  giro.generateMipmaps=false;giro.minFilter=T.LinearFilter;giro.repeat.set(1/9,1/4);PU.h=pl(giro,.002);PU.h.scale.set(.16364,.7586,1);PU.h.position.y=1.075+3.05*(.5-.08422-.3793);PU.h.renderOrder=4;cuadro(0)}
 function cuadro(n){PU.h.material.map.offset.set(n%9/9,1-(Math.floor(n/9)+1)/4)}
 function paso(dt){pu+=dt;const s1=(a,b)=>{const x=Math.max(0,Math.min(1,(pu-a)/(b-a)));return x*x*x*(x*(6*x-15)+10)};cuadro(Math.max(0,Math.min(35,Math.floor((pu-.2)*20))));PU.luz.material.opacity=s1(.5,1.7);
- const w=innerWidth,h=innerHeight,H=Math.max(h,w*.455);ojo.position.set(0,1.5,5-6.6*s1(1.1,3.4));ojo.aspect=w/h;ojo.fov=2*Math.atan(3.05*h/H/10)/rad;ojo.setViewOffset(w,h,0,.1393*H,w,h);ojo.updateProjectionMatrix();
+ const w=innerWidth,h=innerHeight,H=.86*Math.max(h,w*.455);/* igual que --ph en el CSS */$('tresd').style.setProperty('--pv',1-s1(1.7,2.9));ojo.position.set(0,1.5,5-6.6*s1(1.1,3.4));ojo.aspect=w/h;ojo.fov=2*Math.atan(3.05*h/H/10)/rad;ojo.setViewOffset(w,h,0,.1393*H,w,h);ojo.updateProjectionMatrix();
  R.autoClear=false;R.clearDepth();R.render(S2,ojo);R.autoClear=true;if(pu>2.95)llega()}
 function llega(){pu=-1;document.documentElement.classList.add('dentro');S2.traverse(o=>{if(o.geometry){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}});dirty=true}
 function entra(){if(still||cur!==0||!PU.h){$('load').style.display='none';return llega()}
@@ -171,7 +171,7 @@ const hit=e=>{ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clien
 C.onpointerdown=e=>{dn={x:e.clientX,y:e.clientY,m:0};try{C.setPointerCapture(e.pointerId)}catch(_){}};
 C.onpointermove=e=>{if(!dn){const h=hit(e);mo=[e.clientX,e.clientY];const lo=LB_.toca(ray);LB_.sobre(Z[cur].lib&&lo&&lo.zona===Z[cur].lib?lo:null);C.className=h!==null&&(cur!==1||h>=0&&h<4)||lo||onBot()||under()>=0?'on':'';const n=h!==null&&h>=0&&h<4?h:-1;if(n!==hov){hov=n;draw()}return}const x=e.clientX-dn.x,y=e.clientY-dn.y;dn.m+=Math.abs(x)+Math.abs(y);dn.x=e.clientX;dn.y=e.clientY;if(dn.m>6){tg=null;const k=vf()*rad/innerHeight;yaw+=x*k;pit+=y*k;lim();dirty=true}};
 C.onpointercancel=()=>dn=null;C.onpointerup=e=>{const d=dn;dn=null;if(!d||d.m>6)return;ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),cam);if(onBot()){bot.toque();if(Z[cur].ideas)return idea((id_+1)%ids.length);if(!Z[cur].bot)go(Z.findIndex(z=>z.bot));return}const lo=LB_.toca(ray);if(lo)return Z[cur].lib===lo.zona?LB_.abrir(lo):go(Z.findIndex(z=>z.lib===lo.zona));if(cur!==Z.length-1&&ray.intersectObject(mio).length)return irA('contacto');const uj=under();if(uj>=0)return item(uj);const h=hit(e);if(h===null)return;const f=h>=0&&h<4;if(cur!==1){if(f)sel=h;return go(1)}if(f)run(h)};
-C.addEventListener('wheel',e=>{e.preventDefault();tg=null;fov=Math.max(24,Math.min(96,fov+e.deltaY*.03));lim();dirty=true},{passive:false});
+C.addEventListener('wheel',e=>{e.preventDefault();tg=null;fov=Math.max(24,Math.min(98,fov+e.deltaY*.03));lim();dirty=true},{passive:false});
 addEventListener('keydown',e=>{if(e.target.matches('input')||LB_.activo)return;if(e.key==='Escape')return go(0);const k={ArrowLeft:[.08,0],ArrowRight:[-.08,0],ArrowUp:[0,.05],ArrowDown:[0,-.05]}[e.key];if(k&&e.target===C){tg=null;yaw+=k[0];pit+=k[1];lim();dirty=true}});
 $('s').oninput=e=>{test=+e.target.value;light().catch(()=>{});draw()};$('rev').ontoggle=()=>{if($('rev').open)$('s').value=wall(Date.now());else{test=null;light().catch(()=>{});draw()}};
 const size=()=>{R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;lim();dirty=true};let na=alto();addEventListener('resize',()=>{size();if(alto()!==na){na=!na;go(cur)}offs()});
