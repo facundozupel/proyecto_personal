@@ -66,7 +66,7 @@ summary{font-size:14px;color:#cbcbcd;cursor:pointer;padding:8px 0 4px}#s{width:1
 /* Puerta cerrada mientras carga: calza con el primer cuadro de la escena 3D que la abre. */
 #tresd{--ph:calc(.86*max(100vh,45.5vw));--sombra:linear-gradient(180deg,#0a0a0b calc(50% - var(--ph)*.495),transparent calc(50% - var(--ph)*.4)),linear-gradient(0deg,#0a0a0b calc(50% - var(--ph)*.49),transparent calc(50% - var(--ph)*.31)),radial-gradient(ellipse min(var(--ph)*.95,62vw) calc(var(--ph)*.8) at 50% 48%,transparent 36%,rgba(10,10,11,.36) 60%,rgba(10,10,11,.8) 83%,#0a0a0b)}
 #load{--h:var(--ph);position:absolute;inset:0;z-index:9;overflow:hidden;background:#0b0c0d}
-.esc{position:absolute;left:50%;top:50%;width:calc(var(--h)*2.2);height:var(--h);transform:translate(-50%,-50%)}.esc i{position:absolute}.muro{inset:0;background:url(/oficina/puerta-muro.webp) 0 0/100% 100%}.hoja{left:41.818%;top:8.422%;width:16.364%;height:75.86%;background:url(/oficina/puerta-hoja.webp) 0 0/100% 100%}
+.esc{position:absolute;left:50%;top:50%;width:calc(var(--h)*2.2);height:var(--h);transform:translate(-50%,-50%)}.esc i{position:absolute}.muro{inset:0;background:url(/oficina/puerta-muro.webp) 0 0/100% 100%}.esc .hoja{left:41.818%;top:8.422%;width:16.364%;height:75.86%;background:url(/oficina/puerta-hoja.webp) 0 0/100% 100%}
 :is(#marca,#side,#menu,#hora,#pins,#pie){transition:opacity .6s}&:not(.dentro) :is(#marca,#side,#menu,#hora,#pins,#pie){opacity:0;pointer-events:none}
 #load::after{content:"";position:absolute;inset:0;background:var(--sombra)}
 .carga{z-index:1;position:absolute;left:0;right:0;bottom:28px;display:grid;justify-items:center;gap:10px}
