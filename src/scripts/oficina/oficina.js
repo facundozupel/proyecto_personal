@@ -39,17 +39,15 @@ const S=new T.Scene(),cam=new T.PerspectiveCamera(60,1,.05,100),V=a=>new T.Vecto
 const bk=new T.DataTexture(new Uint8Array([0,0,0,255]),1,1);bk.needsUpdate=true;
 // Mirada: longitud y latitud en grados, la misma proyección con que se renderizó la escena.
 const LL=p=>{const d=V(p).sub(eye);return[Math.atan2(d.x,-d.z)/rad,Math.atan2(d.y,Math.hypot(d.x,d.z))/rad]};
-const G0={m:{value:bk},k:{value:0},w:{value:-1},g:{value:0},f:{value:new T.Vector4(0,0,9,9)},fs:{value:0},a:{value:bk},b:{value:bk}},U=G0;
+const G0={k:{value:0},f:{value:new T.Vector4(0,0,9,9)},fs:{value:0},a:{value:bk},b:{value:bk}},U=G0;
 const VS='varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
-const FS=`varying vec3 d;uniform sampler2D a,b,m,ta,tb;uniform float k,w,g,fs,al;uniform vec4 f,r;
+const FS=`varying vec3 d;uniform sampler2D a,b,ta,tb;uniform float k,fs,al;uniform vec4 f,r;
 vec3 mx(vec3 A,vec3 B){return pow(mix(pow(A,vec3(2.2)),pow(B,vec3(2.2)),k),vec3(1./2.2));}
 void main(){vec3 n=normalize(d);vec2 l=vec2(atan(n.x,-n.z),asin(n.y))*57.2957795,q=l/vec2(200.,100.)+.5;
 vec3 c=mx(texture2D(a,q).rgb,texture2D(b,q).rgb);
 #ifdef TILE
 vec2 u=(l-r.xy)/r.zw;c=mix(c,mx(texture2D(ta,u).rgb,texture2D(tb,u).rgb),al);
 #endif
-float h=distance(q*vec2(2.,1.),vec2(.89,.57));float p=w<0.?0.:exp(-pow((h-w)*9.,2.))+step(h,w)*.35*g;
-float s=texture2D(m,q).r,o=texture2D(m,q,3.).r+texture2D(m,q,5.).r;c+=p*(vec3(1.,.99,.97)*s*.85+vec3(.86,.93,1.)*o*.6);
 vec2 e=pow(abs((l-f.xy)/f.zw),vec2(4.));float z=pow(e.x+e.y,.25);c*=1.+fs*(mix(.08,-.55,smoothstep(.96,1.3,z)));
 gl_FragColor=vec4(c,1.);}`;
 const sph=new T.Mesh(new T.SphereGeometry(40,48,32),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:G0,vertexShader:VS,fragmentShader:FS}));
@@ -85,10 +83,6 @@ function gdraw(){G.fillStyle='#c9cacd';G.fillRect(0,0,320,180);G.fillStyle='#f3f
  G.fillStyle='#2b2c2f';J.r.forEach(x=>{G.fillRect(x,134,16,12);G.fillRect(x+4,128,8,6)});const y=(146-J.y)|0,l=J.on&&!J.over&&J.y<=0?(J.d/9|0)%2*4:0;G.fillStyle='#2b2c2f';G.fillRect(52+l,y-6,4,6);G.fillRect(60-l,y-6,4,6);G.fillStyle='#b5492f';G.fillRect(51,y-20,13,14);G.fillStyle='#45464a';G.fillRect(45,y-20,6,12);G.fillStyle='#e3b08d';G.fillRect(53,y-28,9,8);G.fillStyle='#23262a';G.fillRect(52,y-30,11,4);
  G.fillStyle='#23262a';G.font='600 13px Figtree,sans-serif';G.textAlign='left';G.fillText((J.d/10|0)+' m',10,20);G.textAlign='right';if(best)G.fillText('Mejor: '+best+' m',310,20);G.textAlign='center';if(!J.on||J.over)G.fillText(J.over?'Otra vez':'Toca para subir',160,72);gt.needsUpdate=true;dirty=true}
 function gstep(dt){if(!J.on||J.over)return;const s=95+J.d*.02;J.d+=s*dt;J.v-=430*dt;J.y=Math.max(0,J.y+J.v*dt);J.r=J.r.map(x=>x-s*dt);if(J.r[0]<-20){J.r.shift();J.r.push(Math.max(J.r[0]+120,330)+Math.random()*110)}if(J.r.some(x=>x<61&&x>39&&J.y<16)){J.over=1;best=Math.max(best,J.d/10|0)}gdraw()}
-// ---------- datos que viajan: bandeja > logo > monitor ----------
-const crv=[new T.QuadraticBezierCurve3(V([-1.42,.68,.84]),V([-1.3,1.6,1.9]),V([-.9,3.12,2.2])),new T.QuadraticBezierCurve3(V([1.4,3.12,2.2]),V([1.2,1.9,2.0]),V([.72,.9,1.27]))];
-const dt_=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),r=x.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.25,'#d6d6d8');r.addColorStop(1,'rgba(172,172,172,0)');x.fillStyle=r;x.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
-const dots=[0,1].flatMap(c=>[...Array(14)].map((_,i)=>{const s=new T.Sprite(new T.SpriteMaterial({map:dt_,blending:T.AdditiveBlending,depthTest:false,transparent:true}));s.scale.setScalar(.055-.002*i);s.visible=false;S.add(s);return{s,c,i}}));
 // ---------- robot ----------
 const bot=crearRobot(T,still);bot.root.position.copy(V([-.98,.8,.7605]));bot.root.rotation.y=Math.atan2(1.03,2.55);S.add(bot.root);
 const hemi=new T.HemisphereLight('#fff','#3a3b3e',.55),key=new T.DirectionalLight('#fff1e4',1.5),win=new T.DirectionalLight('#fff',.6);key.position.set(1.2,3,1.6);win.position.set(-3,1.4,.6);for(const l of[key,win]){l.target=bot.root;S.add(l)}key.position.add(bot.root.position);win.position.add(bot.root.position);S.add(hemi);
@@ -101,9 +95,8 @@ const LB_=crearLibros({T,S,V,still,cam,vf:()=>vf(),ensucia:()=>{dirty=true}});LB
 const lc=document.createElement('canvas');lc.width=1790;lc.height=1270;const lt=new T.CanvasTexture(lc);lt.anisotropy=8;
 {const m=new T.Mesh(new T.PlaneGeometry(1.79,1.27),new T.MeshBasicMaterial({map:lt,transparent:true,depthWrite:false}));m.position.copy(V([-2.33,3.112,2.07]));m.renderOrder=-1;S.add(m)}
 function cartel(){const x=lc.getContext('2d'),h=document.querySelector('#entrada h1'),k=h.querySelector('span').textContent.trim(),t=h.textContent.replace(k,'').trim();x.clearRect(0,0,1790,1270);x.textBaseline='alphabetic';x.fillStyle='#55565a';x.font='500 74px Figtree,sans-serif';x.fillText(k,120,190);x.fillStyle='#161718';x.font='600 142px Figtree,sans-serif';let l='',y=370;for(const p of t.split(' ')){if(l&&(l.endsWith('.')||x.measureText(l+' '+p).width>1570)){x.fillText(l,120,y);y+=170;l=p}else l=l?l+' '+p:p}x.fillText(l,120,y);lt.needsUpdate=true}
-// Sistemas del rack: se encienden uno a uno y mandan su dato al robot.
+// Sistemas del rack: se encienden uno a uno.
 const rk=[0,1,2,3].map(i=>{const c=document.createElement('canvas');c.width=880;c.height=180;const x=c.getContext('2d');x.strokeStyle='#c1c1c3';x.shadowColor='#aeaeb0';x.shadowBlur=26;x.lineWidth=7;x.beginPath();x.roundRect(24,24,832,132,10);x.stroke();x.stroke();x.shadowBlur=0;x.fillStyle='rgba(179,179,179,.2)';x.fill();const m=new T.Mesh(new T.PlaneGeometry(.94,.192),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),blending:T.AdditiveBlending,transparent:true,depthTest:false,opacity:0}));m.position.copy(V([-2.52,2.55,.98-i*.2]));m.visible=false;S.add(m);return m}).slice(0,3);
-const rc=rk.map((_,i)=>new T.QuadraticBezierCurve3(V([-2.08,2.55,.98-i*.2]),V([-1.7,1.7,1.5-i*.1]),V([-.96,.76,.9])));
 // Preguntas: la respuesta se lee en la hoja y el robot la demuestra.
 let rq=-1,hb=0;
 function ask(i){rq=i;const q=RQ[i],X=$('bx');bot.hacer(q?q.a:'saluda');hb=q?q.r.length/46:2;X.replaceChildren();dirty=true;if(!q)return;const B=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;X.append(b)};
@@ -162,7 +155,7 @@ const under=()=>{const d=ray.ray.direction,l=Math.atan2(d.x,-d.z)/rad,b=Math.asi
 const mio=new T.Mesh(new T.BoxGeometry(.36,.36,.34));mio.position.copy(V([.11,.71,.94]));mio.updateMatrixWorld();
 const onBot=()=>ray.intersectObject(bot.root,true).length>0;
 let ox=0,oy=0,tx_=0,ty_=0;const offs=()=>{const b=$('side').getBoundingClientRect(),on=!$('side').hidden;tx_=on&&innerWidth>600?-b.right/2:0;ty_=on&&innerWidth<=600?(innerHeight-b.top)/2-24:0;if(still){ox=tx_;oy=ty_}dirty=true};
-let rt=-1;function run(i){sel=i;rt=still?-1:0;elige();$('live').textContent=P[i].q;draw();offs()}
+function run(i){sel=i;elige();$('live').textContent=P[i].q;draw();offs()}
 const elige=()=>{prs().forEach((d,j)=>{d.open=j===sel});nums.forEach((b,j)=>b.setAttribute('aria-pressed',j===sel))};
 // El menú ya viene en el HTML como enlaces a cada sección; solo se suma el juego, que existe en 3D.
 {const b=document.createElement('a');b.className='g';b.href='#juegos';b.textContent='Juegos';$('menu').firstElementChild.append(b)}
@@ -187,8 +180,7 @@ const size=()=>{R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWid
 // El robot se anima siempre que está a la vista; de lejos, a menos cuadros.
 let bd=0,hi=0;function live(dt){const B=Z[cur]&&Z[cur].bot;bd+=dt;if(hb>0)hb-=dt;
  if(still?bd<.5:!B&&bd<.05)return;q.copy(bot.root.position).project(cam);if(q.z<1&&Math.abs(q.x)<1.2&&Math.abs(q.y)<1.4){bot.hablar(B&&hb>0);if(mo)bot.mirar(Math.max(-1,Math.min(1,(mo[0]/innerWidth*2-1-q.x)*1.2)),Math.max(-1,Math.min(1,(mo[1]/innerHeight*2-1+q.y+.25)*.9)));if(!B&&!still&&(hi+=bd)>9){hi=0;bot.hacer('saluda')}bot.tick(Math.min(.06,bd));dirty=true}bd=0;
- const s=bot.act==='sistemas'?bot.t:-1;rk.forEach((m,i)=>{const o=s<0?0:still?1:st(0,1,(s-.4-i*.7)/.35)*(s>5?.75:.8+.2*Math.sin(s*6-i));m.visible=o>0;m.material.opacity=o});
- if(rt<0)dots.forEach(({s:p,i})=>{if(s<0||still||i>11){p.visible=false;return}const j=i%3,t=(s-.8-j*.7-(i/3|0)*.16)/1.15;p.visible=t>0&&t<1;if(p.visible)rc[j].getPoint(st(0,1,t),p.position)})}
+ const s=bot.act==='sistemas'?bot.t:-1;rk.forEach((m,i)=>{const o=s<0?0:still?1:st(0,1,(s-.4-i*.7)/.35)*(s>5?.75:.8+.2*Math.sin(s*6-i));m.visible=o>0;m.material.opacity=o});}
 // La vista sigue al ratón: un desvío suave sobre la posición de la zona. En pantallas táctiles se arrastra.
 let vx=0,vy=0,lx=0,ly=0;const curva=v=>Math.sign(v)*Math.pow(Math.min(1,Math.abs(v)),1.35);
 const sigue=e=>{if(still||dn||e.pointerType!=='mouse')return;vx=curva(e.clientX/innerWidth*2-1);vy=curva(e.clientY/innerHeight*2-1)};
@@ -202,13 +194,10 @@ function frame(ts){requestAnimationFrame(frame);const dt=Math.min(.05,(ts-last)/
  const A=(cur===0?(alto()?10:22):Z[cur]&&Z[cur].g?fov*.07:Math.min(15,fov*(Z[cur]&&(Z[cur].bot||cur===1)?.12:.3)))*rad,e1=1-Math.exp(-dt*3.2),nx=-vx*A,ny=-vy*A*.42;if(Math.abs(nx-lx)+Math.abs(ny-ly)>1e-4){lx+=(nx-lx)*e1;ly+=(ny-ly)*e1;dirty=true}
  const y_=yaw,p_=pit;yaw+=lx;pit+=ly;lim(); // desde aquí y hasta dibujar, la mirada incluye el desvío
  if(LB_.tick(dt))dirty=true;live(dt);tiles(dt);
- if(rt>=0){rt+=dt;
-  dots.forEach(({s,c,i})=>{const t=(rt-(c?3.0:.25)-i*.11)/1.1;s.visible=t>0&&t<1;if(s.visible){crv[c].getPoint(st(0,1,t),s.position)}});U.w.value=Math.max(-1,(rt-1.1)*.3);U.g.value=1-st(5,6.4,rt);if(rt>6.5){rt=-1;U.w.value=-1;dots.forEach(d=>d.s.visible=false)}dirty=true}
  if(Z[cur]&&Z[cur].g)gstep(dt);if(Math.abs(tx_-ox)+Math.abs(ty_-oy)>.5){ox+=(tx_-ox)*Math.min(1,dt*5);oy+=(ty_-oy)*Math.min(1,dt*5);dirty=true}const cy=yaw,cp=pit;yaw=y_;pit=p_;if(!dirty&&pu<0)return;dirty=false;cam.fov=vf();cam.setViewOffset(innerWidth,innerHeight,ox,oy,innerWidth,innerHeight);cam.rotation.set(cp,cy,0);cam.updateProjectionMatrix();cam.updateMatrixWorld();R.render(S,cam);if(pu>=0)paso(dt);
- pins.forEach(({b,v,i})=>{q.copy(v).project(cam);const x=(q.x+1)/2*innerWidth,y=(1-q.y)/2*innerHeight,on=q.z<1&&x>(innerWidth>600&&!$('side').hidden?$('side').getBoundingClientRect().right+20:innerWidth>600?64:30)&&x<innerWidth-30&&y>70&&y<innerHeight-(innerWidth<=600&&!$('side').hidden?innerHeight-$('side').getBoundingClientRect().top+16:$('cap').hidden?80:190)&&cur!==i&&rt<0&&cur!==1&&!Z[cur].bot&&!Z[cur].lib&&sel_<0;b.style.visibility=on?'visible':'hidden';if(on)b.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`})}
+ pins.forEach(({b,v,i})=>{q.copy(v).project(cam);const x=(q.x+1)/2*innerWidth,y=(1-q.y)/2*innerHeight,on=q.z<1&&x>(innerWidth>600&&!$('side').hidden?$('side').getBoundingClientRect().right+20:innerWidth>600?64:30)&&x<innerWidth-30&&y>70&&y<innerHeight-(innerWidth<=600&&!$('side').hidden?innerHeight-$('side').getBoundingClientRect().top+16:$('cap').hidden?80:190)&&cur!==i&&cur!==1&&!Z[cur].bot&&!Z[cur].lib&&sel_<0;b.style.visibility=on?'visible':'hidden';if(on)b.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`})}
 // Dibuja todo una vez tras la pantalla de carga: así ningún material se compila ni se sube recién al tocar un botón.
 function calienta(){const v=[];S.traverse(o=>{v.push([o,o.visible,o.frustumCulled]);o.visible=true;o.frustumCulled=false});R.render(S,cam);v.forEach(([o,a,b])=>{o.visible=a;o.frustumCulled=b});dirty=true}
 size();
 return(async()=>{const[a,b]=pick(nowMs()),pr={},tot=SZ[a]+SZ[b];const pg=n=>k=>{pr[n]=k;const s=Object.values(pr).reduce((x,y)=>x+y,0);$('bar').firstChild.style.width=Math.min(100,s/tot*100)+'%'};
- await Promise.all([a,b].map(async n=>got[n]=await load(n,pg(n))));await light();try{await document.fonts.load('600 60px Figtree');await document.fonts.load('500 60px Figtree')}catch(e){}try{await document.fonts.load('700 60px Caveat')}catch(e){}if(!still&&(!location.hash||location.hash==='#entrada'))await puerta().catch(()=>{});LB_.letras();cartel();bot.hacer('saluda');draw();gdraw();go(Math.max(0,Z.findIndex(z=>'#'+z.id===location.hash)));if(tg)tg.t=1;bot.tick(.01);calienta();listo_=true;requestAnimationFrame(frame);entra();
- load('vetas').then(t=>{U.m.value=t;dirty=true}).catch(()=>{})})()}
+ await Promise.all([a,b].map(async n=>got[n]=await load(n,pg(n))));await light();try{await document.fonts.load('600 60px Figtree');await document.fonts.load('500 60px Figtree')}catch(e){}try{await document.fonts.load('700 60px Caveat')}catch(e){}if(!still&&(!location.hash||location.hash==='#entrada'))await puerta().catch(()=>{});LB_.letras();cartel();bot.hacer('saluda');draw();gdraw();go(Math.max(0,Z.findIndex(z=>'#'+z.id===location.hash)));if(tg)tg.t=1;bot.tick(.01);calienta();listo_=true;requestAnimationFrame(frame);entra();})()}
