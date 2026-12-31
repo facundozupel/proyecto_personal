@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Oficina 3D en primera persona. Usa el HTML que ya trae la página: no crea textos propios de los servicios.
 import { PROBLEMAS as P, PREGUNTAS as RQ } from '../../data/oficina.js';
-const SIZES={noche:188632,crepusculo:197686,manana:193058,dia:193246,atardecer:193856};
+const SIZES={noche:188304,crepusculo:197372,manana:192984,dia:193114,atardecer:193238};
 export async function iniciar(T,falla){
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Zonas. La posición usa las coordenadas de la escena de Blender: x derecha, y fondo, z arriba.
