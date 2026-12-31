@@ -6,10 +6,10 @@ import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog', enLista)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
-<Marco title="Blog sobre IA aplicada para empresas | Facundo Zupel" description="Artículos sobre automatización e inteligencia artificial aplicada a la operación de una empresa.">
+<Marco title="Blog sobre Claude Code y automatización con IA | Facundo Zupel" description="Guías prácticas de Claude Code: skills, modelos locales con Ollama, seguridad, rutinas automáticas y una wiki personal con Obsidian.">
 <div class="lect">
 <h1>Blog</h1>
-<p class="baj">Automatización e IA aplicada a la operación de una empresa.</p>
+<p class="baj">Guías prácticas de Claude Code y automatización con IA.</p>
 <ul class="lista">{posts.map((p) => <li><a href={`/blog/${p.id.replace(/\.md$/, '')}`}><h2>{p.data.title}</h2><p>{p.data.description}</p></a></li>)}</ul>
 </div>
 </Marco>

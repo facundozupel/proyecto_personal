@@ -13,9 +13,9 @@ export async function GET(context: APIContext) {
   );
 
   return rss({
-    title: 'Blog | Facundo Zupel - IA aplicada para empresas',
+    title: 'Blog | Facundo Zupel - Claude Code y automatización con IA',
     description:
-      'Artículos sobre automatización e IA aplicada para empresas.',
+      'Guías prácticas de Claude Code y automatización con IA.',
     site: context.site!.toString(),
     items: sortedPosts.map((post) => ({
       title: post.data.title,

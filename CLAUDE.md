@@ -382,7 +382,7 @@ Redirects activos (ver `astro.config.mjs`):
 - **No es necesario editar el sitemap manualmente** — solo hacer build después de crear/eliminar páginas
 
 ### Artículos visibles y hoja de lectura
-- **`src/data/blog.js`**: `ARTICULOS` son los publicados y `CASOS` los que solo se abren desde la home. El resto queda guardado en `src/content/blog/` y su dirección redirige a `/blog` con un 302 temporal.
+- **`src/data/blog.js`**: `ARTICULOS` son los publicados y `CASOS` los que solo se abren desde la home. El resto queda guardado en `src/content/blog/` y su dirección redirige a `/blog` con un 302 temporal. Los enlaces a un artículo guardado se muestran como texto simple (`sinEnlacesOcultos` en `astro.config.mjs`).
 - **Hoja de lectura**: `src/layouts/Lectura.astro` + `src/styles/lectura.css`, en la paleta de la home. La usan artículos y casos. `BlogPostLayout.astro` (diseño anterior) ya no se usa; no importarlo junto a esta, porque arrastra `global.css`.
 - **Cómo se escribe un artículo**: 4 a 6 minutos de lectura, `resumen` de 3 frases en el frontmatter, un `h2` por pregunta del lector, párrafos de hasta 3 líneas, tabla solo para comparar y tuteo como en la home. Sin cifras ni casos que no se puedan respaldar.
 - **Libros de la repisa**: `src/pages/oficina/libros/[slug].json.ts` arma su texto desde el mismo `.md`. Al publicar un artículo nuevo, darle título de lomo y color en `D.blog` de `libros.js`. En `public/oficina/libros/` quedan solo los casos.

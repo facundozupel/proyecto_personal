@@ -11,6 +11,9 @@ const D={blog:[
  ['n8n-seo-automatizacion','n8n para automatizar','#3f4144','#f3f2ef',.255,.06],
  ['claude-code-routines','IA que trabaja mientras duermes','#d3d2cf','#1c1c1e',.24,.06],
  ['karpathy-obsidian-claude-code-wiki','Tu segundo cerebro con IA','#55575a','#ffffff',.268,.068],
+ ['claude-code-skills-seo','Skills de Claude Code','#eceae7','#1c1c1e',.27,.074],
+ ['claude-code-ollama','Claude Code con Ollama','#2f3033','#f3f2ef',.245,.066],
+ ['claude-code-security','Claude Code seguro','#8d8f92','#121314',.262,.07],
  ['regulacion-digital-chile-seo','Ley de datos personales','#f3f2ef','#1c1c1e',.246,.062]],
 casos:[
  ['nutricion','App con asistente para una consulta de nutrición','#e4e3e0','#1c1c1e',.25,.007,'IA aplicada'],

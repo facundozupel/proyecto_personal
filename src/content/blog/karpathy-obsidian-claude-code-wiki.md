@@ -21,23 +21,6 @@ Así que lo implementé. Y en este artículo te cuento paso a paso cómo armé m
 
 ---
 
-## Tabla de contenidos
-
-1. [¿Qué es el LLM Wiki de Karpathy?](#qué-es-el-llm-wiki-de-karpathy)
-2. [Por qué Obsidian y no Notion o Google Docs](#por-qué-obsidian-y-no-notion-o-google-docs)
-3. [Estructura de carpetas: raw/, wiki/ y el CLAUDE.md](#estructura-de-carpetas-raw-wiki-y-el-claudemd)
-4. [El CLAUDE.md que configura todo](#el-claudemd-que-configura-todo)
-5. [Los tres workflows: ingest, query y lint](#los-tres-workflows-ingest-query-y-lint)
-6. [Cómo funciona el ingest en la práctica](#cómo-funciona-el-ingest-en-la-práctica)
-7. [Query: preguntarle a tu propia wiki](#query-preguntarle-a-tu-propia-wiki)
-8. [Lint: la salud de tu base de conocimiento](#lint-la-salud-de-tu-base-de-conocimiento)
-9. [LLM Wiki vs RAG: cuándo conviene cada uno](#llm-wiki-vs-rag-cuándo-conviene-cada-uno)
-10. [Mi setup real para SEO](#mi-setup-real-para-seo)
-11. [Errores que cometí y cómo evitarlos](#errores-que-cometí-y-cómo-evitarlos)
-12. [Preguntas frecuentes](#preguntas-frecuentes)
-
----
-
 ## ¿Qué es el LLM Wiki de Karpathy?
 
 La idea suena obvia una vez que la escuchás: en vez de guardar tu conocimiento en 47 herramientas distintas y después depender de tu memoria para encontrarlo, lo centralizás en archivos markdown planos y dejás que un LLM los mantenga organizados.

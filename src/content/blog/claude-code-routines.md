@@ -15,8 +15,6 @@ Si ya venías usando `/schedule` en la CLI, eso ahora son scheduled routines. Pe
 
 En este artículo voy a mostrar cómo funciona cada trigger, qué estoy armando con esto para SEO, y en qué casos le veo sentido real para negocios que no son empresas de software.
 
-![Claude Code Routines: terminal con automatizaciones programadas ejecutándose en la nube](/assets/blog/claude-code-routines/hero-routines.webp)
-
 ---
 
 ## Qué son las Claude Code Routines
@@ -75,7 +73,7 @@ La diferencia con un dashboard: esto no es pasivo. No esperás a que alguien abr
 
 Una routine nocturna que crawlea las páginas principales de tus competidores, detecta cambios en títulos, metas, headings. Si un competidor publica contenido nuevo o empieza a rankear por una keyword tuya, te enterás al día siguiente.
 
-Para un [consultor SEO](/consultor-seo-santiago) o equipo de marketing, esto reemplaza parte de lo que hacen Semrush y Ahrefs en modo alerta, pero sin pagar por cada dominio monitoreado.
+Para un [consultor SEO](/) o equipo de marketing, esto reemplaza parte de lo que hacen Semrush y Ahrefs en modo alerta, pero sin pagar por cada dominio monitoreado.
 
 ### Verificación post-deploy
 

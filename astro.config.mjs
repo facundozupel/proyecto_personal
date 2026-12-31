@@ -20,6 +20,18 @@ const ocultos = Object.fromEntries(
     .map((s) => [`/blog/${s}`, { status: /** @type {const} */ (302), destination: '/blog' }])
 );
 
+// Un enlace a un artículo oculto terminaría en la lista del blog: queda solo su texto. Vuelve solo al publicarlo.
+const sinEnlacesOcultos = () => {
+  const limpia = (n) => {
+    if (!n.children) return;
+    n.children.forEach(limpia);
+    n.children = n.children.flatMap((c) =>
+      c.tagName === 'a' && String(c.properties?.href).split(/[#?]/)[0].replace(/\/$/, '') in ocultos ? c.children : [c]
+    );
+  };
+  return limpia;
+};
+
 // https://astro.build/config
 export default defineConfig({
   // Site URL (required for schema markup and canonical URLs)
@@ -37,6 +49,8 @@ export default defineConfig({
   // Server mode: pages opt-in to prerender (static), API routes are server-rendered
   output: 'server',
   adapter: vercel(),
+
+  markdown: { rehypePlugins: [sinEnlacesOcultos] },
 
   integrations: [react(), sitemap()],
 
