@@ -18,7 +18,7 @@ const Z=[
 {id:'casos',n:'Casos',at:[-1.36,.5,.87],pin:[-1.5,.62,.93],f:ver_(36,20),lib:'casos'},
 {id:'blog',n:'Blog',at:[2.74,3.25,1.2],pin:[2.74,3.25,1.5],f:ver_(21,11),lib:'blog'},
 {id:'juegos',n:'Juegos',at:[3.95,-.62,.9],pin:[3.95,-1.1,1.35],f:innerWidth<600?13:30,g:1,t:'Salta las rocas y mira cuántos metros subes: toca la pantalla o usa la barra espaciadora.'},
-{id:'contacto',n:'Conversemos',k:1,at:[-2.3,-.1,1.15],pin:[-1.95,-.15,1.3],f:66}];
+{id:'contacto',n:'Conversemos',k:1,at:[.11,.72,.9],pin:[.165,.8,1.17],f:ver_(32,25)}];
 const irA=id=>go(Z.findIndex(z=>z.id===id)),its=()=>$('side').querySelectorAll('.act .it[data-f]'),prs=()=>$('side').querySelectorAll('#servicios .pr');
 const alto=()=>innerWidth/innerHeight<=1.1,qas=()=>$('side').querySelectorAll('#preguntas .pr');
 const IM=['noche','crepusculo','manana','dia','atardecer'],NM={noche:'Noche',crepusculo:'Crepúsculo',manana:'Mañana',dia:'Día',atardecer:'Atardecer'};
@@ -55,7 +55,7 @@ gl_FragColor=vec4(c,1.);}`;
 const sph=new T.Mesh(new T.SphereGeometry(40,48,32),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:G0,vertexShader:VS,fragmentShader:FS}));
 sph.position.copy(eye);sph.renderOrder=-9;S.add(sph);
 // Mosaicos en alta: solo se bajan los que la cámara mira de cerca. d: píxeles por grado.
-const TL=[...[0,1].flatMap(i=>[0,1].map(j=>({n:`w${i}${j}`,r:[-100+27*i,-30+25*j,27,25],d:36}))),...[0,1,2,3,4].flatMap(i=>[0,1].map(j=>({n:`h${i}${j}`,r:[-46+28*i,-28+22.5*j,28,22.5],d:56}))),{n:'p',r:[39,-5,12,11.5],d:110},{n:'c',r:[51.5,-2,11.5,11],d:100},{n:'l',r:[-18.5,-19,12,4.5],d:120}];
+const TL=[...[0,1].flatMap(i=>[0,1].map(j=>({n:`w${i}${j}`,r:[-100+27*i,-30+25*j,27,25],d:36}))),...[0,1,2,3,4].flatMap(i=>[0,1].map(j=>({n:`h${i}${j}`,r:[-46+28*i,-28+22.5*j,28,22.5],d:56}))),{n:'p',r:[39,-5,12,11.5],d:110},{n:'c',r:[51.5,-2,11.5,11],d:100},{n:'l',r:[-18.5,-19,12,4.5],d:120},{n:'m',r:[-5.5,-21.5,13,14],d:100}];
 TL.forEach(t=>{const[x,y,w,h]=t.r,N=12,v=[],ix=[];for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const a=(x+w*i/N)*rad,b=(y+h*j/N)*rad;v.push(Math.sin(a)*Math.cos(b)*39,Math.sin(b)*39,-Math.cos(a)*Math.cos(b)*39)}for(let j=0;j<N;j++)for(let i=0;i<N;i++){const o=j*(N+1)+i;ix.push(o,o+1,o+N+2,o,o+N+2,o+N+1)}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(ix);t.u={ta:{value:bk},tb:{value:bk},al:{value:0},r:{value:new T.Vector4(x,y,w,h)}};
  t.o=new T.Mesh(g,new T.ShaderMaterial({side:T.DoubleSide,depthWrite:false,depthTest:false,defines:{TILE:1},uniforms:Object.assign(t.u,Object.fromEntries(Object.entries(G0).filter(([k])=>k!=='al'))),vertexShader:VS,fragmentShader:FS}));t.o.position.copy(eye);t.o.renderOrder=-8+t.d/100;t.o.visible=false;t.o.frustumCulled=false;t.x={};t.use=0;S.add(t.o)});
@@ -155,6 +155,8 @@ function entra(){if(still||cur!==0||!PU.h){$('load').style.display='none';return
 let sel_=-1,fsT=0;const itf=j=>{const b=its()[j];return b&&b.dataset.f.split(',').map(Number)};
 function item(j){const B=[...its()];if(j===sel_)return go(cur);quieta();sel_=j;B.forEach((b,i)=>b.setAttribute('aria-pressed',i===j));B[j].scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});const[x,y,z,rx,ry,f]=itf(j),[Y,Q]=dir([x,y,z]),l=LL([x,y,z]);U.f.value.set(l[0],l[1],rx,ry);fsT=1;tg={y0:yaw,p0:pit,f0:fov,y:Y,p:Q,f,t:still?1:0};dirty=true}
 const under=()=>{const d=ray.ray.direction,l=Math.atan2(d.x,-d.z)/rad,b=Math.asin(d.y)/rad;let r=-1;$('side').hidden||its().forEach((_,j)=>{const f=itf(j),q=LL(f);if(Math.abs(l-q[0])<f[3]&&Math.abs(b-q[1])<f[4]&&(r<0||f[3]<itf(r)[3]))r=j});return r};
+// Mate y termo: están en la foto; esta caja los hace tocables.
+const mio=new T.Mesh(new T.BoxGeometry(.36,.36,.34));mio.position.copy(V([.11,.71,.94]));mio.updateMatrixWorld();
 const onBot=()=>ray.intersectObject(bot.root,true).length>0;
 let ox=0,oy=0,tx_=0,ty_=0;const offs=()=>{const b=$('side').getBoundingClientRect(),on=!$('side').hidden;tx_=on&&innerWidth>600?-b.right/2:0;ty_=on&&innerWidth<=600?(innerHeight-b.top)/2-24:0;if(still){ox=tx_;oy=ty_}dirty=true};
 let rt=-1;function run(i){sel=i;step=still?3:-1;rt=still?-1:0;const d=prs()[i];if(d){d.open=true;d.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})}draw()}
@@ -173,7 +175,7 @@ let mo=null;const C=$('c'),ray=new T.Raycaster();let dn=null;
 const hit=e=>{ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),cam);const h=ray.intersectObject(scr)[0];if(!h)return null;const y=(1-h.uv.y)*730;return sel<0?Math.floor((y-196)/124):-2};
 C.onpointerdown=e=>{dn={x:e.clientX,y:e.clientY,m:0};try{C.setPointerCapture(e.pointerId)}catch(_){}};
 C.onpointermove=e=>{if(!dn){const h=hit(e);mo=[e.clientX,e.clientY];const lo=LB_.toca(ray);LB_.sobre(Z[cur].lib&&lo&&lo.zona===Z[cur].lib?lo:null);C.className=h!==null&&(cur!==1||h>=0||h===-2)||lo||onBot()||under()>=0?'on':'';const n=h!==null&&h>=0&&h<4?h:-1;if(n!==hov){hov=n;draw()}return}const x=e.clientX-dn.x,y=e.clientY-dn.y;dn.m+=Math.abs(x)+Math.abs(y);dn.x=e.clientX;dn.y=e.clientY;if(dn.m>6){tg=null;const k=vf()*rad/innerHeight;yaw+=x*k;pit+=y*k;lim();dirty=true}};
-C.onpointercancel=()=>dn=null;C.onpointerup=e=>{const d=dn;dn=null;if(!d||d.m>6)return;const gi=Z.findIndex(z=>z.g);ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),cam);if(onBot()){bot.toque();if(!Z[cur].bot)go(Z.findIndex(z=>z.bot));return}const lo=LB_.toca(ray);if(lo)return Z[cur].lib===lo.zona?LB_.abrir(lo):go(Z.findIndex(z=>z.lib===lo.zona));const uj=under();if(uj>=0)return item(uj);if(ray.intersectObject(pc)[0])return cur===gi?jump():go(gi);const h=hit(e);if(h===null)return;if(cur!==1)return go(1);if(h>=0&&h<4)run(h);else if(h===-2&&rt<0){sel=-1;draw();go(1)}};
+C.onpointercancel=()=>dn=null;C.onpointerup=e=>{const d=dn;dn=null;if(!d||d.m>6)return;const gi=Z.findIndex(z=>z.g);ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),cam);if(onBot()){bot.toque();if(!Z[cur].bot)go(Z.findIndex(z=>z.bot));return}const lo=LB_.toca(ray);if(lo)return Z[cur].lib===lo.zona?LB_.abrir(lo):go(Z.findIndex(z=>z.lib===lo.zona));if(cur!==Z.length-1&&ray.intersectObject(mio).length)return irA('contacto');const uj=under();if(uj>=0)return item(uj);if(ray.intersectObject(pc)[0])return cur===gi?jump():go(gi);const h=hit(e);if(h===null)return;if(cur!==1)return go(1);if(h>=0&&h<4)run(h);else if(h===-2&&rt<0){sel=-1;draw();go(1)}};
 C.addEventListener('wheel',e=>{e.preventDefault();tg=null;fov=Math.max(24,Math.min(96,fov+e.deltaY*.03));lim();dirty=true},{passive:false});
 addEventListener('keydown',e=>{if(e.target.matches('input')||LB_.activo)return;if(e.key==='Escape')return go(0);if(e.key===' '&&Z[cur].g){e.preventDefault();return e.repeat||jump()}const k={ArrowLeft:[.08,0],ArrowRight:[-.08,0],ArrowUp:[0,.05],ArrowDown:[0,-.05]}[e.key];if(k&&e.target===C){tg=null;yaw+=k[0];pit+=k[1];lim();dirty=true}});
 $('s').oninput=e=>{test=+e.target.value;light().catch(()=>{});draw()};$('rev').ontoggle=()=>{if($('rev').open)$('s').value=wall(Date.now());else{test=null;light().catch(()=>{});draw()}};
