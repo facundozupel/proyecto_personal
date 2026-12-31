@@ -4,7 +4,7 @@ import Logo from '../components/Logo.astro';
 import PostHog from '../components/posthog.astro';
 import '../styles/lectura.css';
 interface Props { title: string; description: string; robots?: string; image?: string; tipo?: string }
-const { title, description, robots = 'index, follow, max-image-preview:large', image = '/oficina/portada.jpg?v=2', tipo = 'website' } = Astro.props;
+const { title, description, robots = 'index, follow, max-image-preview:large', image = '/oficina/portada.jpg?v=3', tipo = 'website' } = Astro.props;
 const url = new URL(Astro.url.pathname.replace(/\/+$/, ''), Astro.site).href;
 const img = new URL(image, Astro.site).href;
 ---
