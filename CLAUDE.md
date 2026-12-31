@@ -197,6 +197,7 @@ La home (`src/pages/index.astro`) es una página HTML completa y, encima, una of
 - **Paleta de la home (grafito)**: fondos `#121314`/`#161718`, blanco `#f3f2ef`, grises neutros. Único acento: el coral del robot. Sin marrones ni ámbar.
 - **Logo y titular**: el logo está modelado en la escena; el titular se dibuja en la caja de luz con el texto del `h1`, así que se cambia solo en `index.astro`.
 - **Puerta**: mientras carga se ve cerrada (CSS, `#load`); al terminar la abre `puerta()/paso()` en `oficina.js` con las mismas imágenes `puerta-*.webp`. No aparece con enlace directo a una sección ni con movimiento reducido.
+- **Lectura**: todos los textos se leen en la hoja lateral (`#side`; en celular, abajo). Los objetos 3D acompañan: el monitor muestra los pasos, el robot demuestra la respuesta, y casos y artículos abren su carpeta o libro. No volver a poner textos largos en los objetos.
 - **Recorrido**: `RUTA` en `oficina.js` define el orden de lectura del botón "Siguiente".
 - El sistema visual Groth/Bauhaus de abajo aplica al resto de las páginas, no a la home.
 

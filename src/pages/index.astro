@@ -97,14 +97,14 @@ if(ok&&t!=='texto'&&!(n&&n.saveData))document.documentElement.classList.add('of'
 <section id="para-quien">
 <h2>Para quién es</h2>
 <h3>Es para ti si</h3>
-{PARA_TI.map((x) => <div class="it"><p>{x.t}</p></div>)}
+{PARA_TI.map((x) => <div class="it si"><p>{x.t}</p></div>)}
 <h3>Quizás no es para ti si</h3>
-{NO_PARA_TI.map((x) => <div class="it"><p>{x.t}</p></div>)}
+{NO_PARA_TI.map((x) => <div class="it no"><p>{x.t}</p></div>)}
 </section>
 
 <section id="preguntas">
 <h2>Preguntas frecuentes</h2>
-{PREGUNTAS.map((x) => <div><h3>{x.q}</h3><p>{x.r}</p></div>)}
+{PREGUNTAS.map((x) => <details class="pr" open><summary><h3>{x.q}</h3></summary><p>{x.r}</p></details>)}
 </section>
 
 <section id="quien-soy">
@@ -137,8 +137,8 @@ if(ok&&t!=='texto'&&!(n&&n.saveData))document.documentElement.classList.add('of'
 <canvas id="c" tabindex="0" aria-label="Oficina en 3D. Arrastra para mirar, o usa los botones de abajo."></canvas>
 <div id="pins"></div>
 <div id="hora" class="g"><p><span id="mm">Santiago</span><span id="hh"></span></p><details id="rev"><summary>Opciones</summary><label for="s">Ver la oficina a otra hora</label><input id="s" type="range" min="0" max="23.9" step="0.1" /><button id="texto" type="button">Leer como página</button></details></div>
-<div id="bub" hidden><p id="bt"></p><div class="ex" id="bx"></div></div><p id="live" aria-live="polite"></p>
-<div id="cap" class="g" hidden aria-live="polite"><p id="ct"></p><div class="ops" id="ops"></div></div>
+<div id="bx"></div><p id="live" aria-live="polite"></p>
+<div id="cap" class="g" hidden aria-live="polite"><p id="ct"></p></div>
 <a id="sig" class="sig" href="#servicios"><span></span></a>
 <div id="load"><div class="esc" aria-hidden="true"><i class="hoja"></i><i class="muro"></i></div><div class="carga"><p id="msg">Abriendo la oficina…</p><div id="bar"><b></b></div></div></div>
 </div>
