@@ -88,8 +88,12 @@ window.crearRobot = function (T, still) {
     add(box, rb(.09, .075, .07, .006, 8), mat('#d3d2cf', .8)); add(box, rb(.0915, .0765, .016, .003, 8), mat('#f3f2ef', .6));
   };
   // ---------- escenas de "Mi enfoque": el robot mueve piezas con las manos ----------
-  // pz: [ancho, material, posición inicial, segundo en que aparece]. mv: [pieza, brazo (-1 izq, 1 der), destino, inicio].
+  // pz: [ancho, material, posición inicial, segundo en que aparece, { txt, h, d, r: giro inicial }]. mv: [pieza, brazo (-1 izq, 1 der), destino, inicio].
   const gris = mat('#77787c', .5), C0 = [0, .034, .112], ESC = {
+    // Los sistemas que ya existen: no se agrega ninguno, se ordenan y quedan conectados (luz entre las piezas).
+    sistemas: { fijo: (g, e) => { e.luz = [add(g, rb(.262, .0045, .049, .002, 4), glow, 0, .0575, .125), add(g, rb(.0045, .108, .049, .002, 4), glow, 0, .057, .125)] },
+      pz: [['CRM', .205, .083, .13, .35], ['ERP', -.21, .083, .125, -.3], ['WhatsApp', .21, .029, .13, -.22], ['Planillas', -.205, .029, .13, .2]].map(([txt, x, y, z, r]) => [.128, white, [x, y, z], 0, { txt, h: .053, d: .046, r }]),
+      mv: [[0, 1, [.066, .029, .125], .7], [1, -1, [-.066, .029, .125], 1.5], [2, 1, [.066, .0855, .125], 2.4], [3, -1, [-.066, .0855, .125], 3.2]] },
     pieza: { fijo: g => { add(g, rb(.178, .01, .062, .005, 8), dark, 0, .005, .112); for (const s of [-1, 1]) add(g, rb(.048, .048, .048, .008, 8), white, s * .054, .034, .112) },
       pz: [[.048, gris, C0, 0], [.048, coral, [-.2, .025, .06], 0]], mv: [[0, 1, [.2, .025, .06], .8], [1, -1, C0, 2]] },
     medida: { fijo: g => { add(g, rb(.13, .01, .062, .005, 8), dark, 0, .005, .112); for (const s of [-1, 1]) add(g, rb(.034, .05, .056, .007, 8), white, s * .044, .034, .112) },
@@ -97,17 +101,19 @@ window.crearRobot = function (T, still) {
     crece: { fijo: () => { }, pz: [0, 1, 2, 3, 4].map(i => [.048, i % 2 ? white : coral, [.05, .025, .125], i * .95]), mv: [0, 1, 2, 3, 4].map(i => [i, 1, [.205, .025 + i * .047, .05], .6 + i * .95]) },
   };
   const DUR = .65, arc = (a, b, u, h) => { u = ease(u); return a.map((v, i) => v + (b[i] - v) * u + (i === 1 ? h * Math.sin(u * Math.PI) : 0)) };
-  const arma = e => { e.g = grp(root); e.fijo(e.g); e.o = e.pz.map(([w, m]) => { const o = add(e.g, rb(w, w, w, .008, 8), m), s = blob(w * 2.4, .6); e.g.add(s); o.userData.s = s; return o }); e.fin = e.mv.at(-1)[3] + DUR };
+  const letra = (o, txt, w, h, d) => { const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512 * h / w); const x = c.getContext('2d'); x.font = '600 84px Figtree,sans-serif'; x.fillStyle = '#161718'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 256, c.height / 2 + 4); const t = new T.CanvasTexture(c); t.anisotropy = 8; add(o, new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }), 0, 0, d / 2 + .0006) };
+  const arma = e => { e.g = grp(root); e.fijo(e.g, e); e.o = e.pz.map(([w, m, , , x = {}]) => { const h = x.h || w, d = x.d || w, o = add(e.g, rb(w, h, d, .008, 8), m); if (x.txt) letra(o, x.txt, w, h, d); const s = blob(w * 2.4, .6); e.g.add(s); o.userData.s = s; o.userData.h = h; o.userData.r = x.r || 0; return o }); e.fin = e.mv.at(-1)[3] + DUR };
   // Lugar de cada pieza y de cada mano en el segundo t.
   const escena = (e, t) => {
-    const pos = e.pz.map(p => p[2]), man = {};
+    const pos = e.pz.map(p => p[2]), giro = pos.map(() => 0), man = {};
     for (const [p, b, to, t0] of e.mv) {
       const u = (t - t0) / DUR, w = e.pz[p][0], m = man[b];
+      if (u > 0) giro[p] = ease(u);
       if (u >= 1) { pos[p] = to; man[b] = { p: to, w, v: 1 - ease((t - t0 - DUR) / .35), f: t0 + DUR } }
       else if (u > 0) { pos[p] = arc(pos[p], to, u, .07); man[b] = { p: pos[p], w, v: 1, f: 1e9 } }
       else if (t > t0 - .4 && !(m && m.f > 1e8)) { const k = (t - t0 + .4) / .4; man[b] = m && t0 - m.f < .6 ? { p: arc(m.p, pos[p], (t - m.f) / (t0 - m.f), .05), w, v: 1, f: 1e9 } : { p: pos[p], w, v: ease(k), f: 1e9 } }
     }
-    return { pos, man };
+    return { pos, giro, man };
   };
   const v1 = new T.Vector3(), v0 = new T.Vector3(0, -1, 0), q1 = new T.Quaternion();
   const agarra = (B, m) => { B.a.scale.y = 1; if (!m || m.v < .001) return; v1.set(m.p[0] - B.s * .076, m.p[1] - hips.position.y - .108, m.p[2]); const d = v1.length(); q1.setFromUnitVectors(v0, v1.normalize()); B.a.quaternion.slerp(q1, m.v); B.e.rotation.z *= 1 - m.v; B.a.scale.y = 1 + (Math.max(.8, (d - m.w * .5) / .118) - 1) * m.v };
@@ -131,7 +137,6 @@ window.crearRobot = function (T, still) {
       now += dt; const t = now - t0, s = Math.sin; let mood = 'normal';
       const q = Q; q.hy = look[0] * .75; q.hp = look[1] * .4; q.hr = 0; q.by = look[0] * .18; q.jy = 0; q.la = q.ra = .16 + (still ? 0 : .03 * s(now * 1.7)); q.lf = q.rf = 0; q.le = q.re = .25;
       if (act === 'saluda' && t < 2.6) { q.ra = 2.45; q.re = .5 + .45 * s(t * 11); mood = 'feliz'; q.hr = .1 }
-      if (act === 'sistemas') { q.hy = t < 4.6 ? -.95 : q.hy; q.hp = t < 4.6 ? -.1 : q.hp; q.by = -.3; q.la = 1.62; q.le = .05; if (t > 4.6) mood = 'feliz' }
       if (act === 'cambiar') { q.la = q.ra = .55 + .1 * s(now * 3); q.le = q.re = 1; mood = t < 2.4 ? 'sorpresa' : 'feliz' }
       if (act === 'tecnologia') { const i = Math.min(2, Math.floor((t - .3) / .95)); q.hy = t < 3.6 ? -.35 - .22 * Math.max(0, i) : q.hy; q.la = 1.15 + .22 * Math.max(0, i); q.le = .1; mood = t < 3.6 ? 'normal' : 'feliz' }
       if (act === 'costo') { const w = .2 + scope * .62; q.la = q.ra = w; q.lf = q.rf = -1.12; q.le = q.re = -.1; q.hp = .16; q.hy = look[0] * .25; mood = scope > .75 ? 'sorpresa' : t < 2 ? 'piensa' : 'normal' }
@@ -155,12 +160,13 @@ window.crearRobot = function (T, still) {
       const b = 1 - P.jy * 9; sh2.material.opacity = b; sh1.material.opacity = .6 + b * .4;
       if (now > blinkAt + .16) blinkAt = now + 1.6 + Math.random() * 3.4; const bl = still ? 0 : now > blinkAt ? s((now - blinkAt) / .16 * Math.PI) : 0;
       face(mood, bl, talk ? Math.max(.08, Math.abs(s(now * 13) * .6 + s(now * 21) * .4)) : 0, Math.max(-1, Math.min(1, P.hy)) * .9, P.hp);
-      glow.emissiveIntensity = 1.3 + (talk ? .5 * Math.abs(s(now * 9)) : 0) + (act === 'sistemas' && t > 1.6 && t < 5 ? 1.2 * Math.abs(s(t * 5)) : 0);
+      glow.emissiveIntensity = 1.3 + (talk ? .5 * Math.abs(s(now * 9)) : 0) + (act === 'sistemas' && t > ESC.sistemas.fin && !still ? .9 * Math.abs(s(t * 2)) : 0);
       // utilería
       if (ready) for (const n in ESC) {
         const e = ESC[n]; e.g.visible = n === act; if (n !== act) continue;
         const v = still ? 1 : back(t / .45); e.g.scale.setScalar(Math.max(.001, v));
-        e.o.forEach((o, i) => { const k = still ? 1 : back((t - e.pz[i][3]) / .4), p = es.pos[i]; o.visible = o.userData.s.visible = k > .01; o.scale.setScalar(Math.max(.001, k)); o.position.set(...p); if (n === 'medida' && !i && t > 1.45 && t < 2.7 && !still) o.rotation.z = .07 * s(t * 13); else o.rotation.z = 0; const h = p[1] - e.pz[i][0] / 2; o.userData.s.position.set(p[0], .0014, p[2]); o.userData.s.material.opacity = Math.max(0, 1 - h * 9) * .9 });
+        if (e.luz) { const k = still ? 1 : ease((t - e.fin) / .5); e.luz.forEach(l => { l.visible = k > .01; l.scale.setScalar(Math.max(.001, k)) }) }
+        e.o.forEach((o, i) => { const k = still ? 1 : back((t - e.pz[i][3]) / .4), p = es.pos[i]; o.visible = o.userData.s.visible = k > .01; o.scale.setScalar(Math.max(.001, k)); o.position.set(...p); if (n === 'medida' && !i && t > 1.45 && t < 2.7 && !still) o.rotation.z = .07 * s(t * 13); else o.rotation.z = 0; o.rotation.y = o.userData.r * (1 - es.giro[i]); const h = p[1] - o.userData.h / 2; o.userData.s.position.set(p[0], .0014, p[2]); o.userData.s.material.opacity = Math.max(0, 1 - h * 9) * .9 });
       }
       tec.forEach((g, i) => { const v = act === 'tecnologia' ? (still ? 1 : back((t - .3 - i * .95) / .5)) : 0; g.visible = v > .01; g.scale.setScalar(Math.max(.001, v * 1.25)); if (g.visible) { g.position.y = g.userData.y + .03 + (still ? 0 : .006 * s(now * 2 + i)); if (g.userData.g) g.userData.g.rotation.z += dt * 1.4 } });
       const cv = act === 'costo' ? (still ? 1 : back((t - .15) / .5)) : 0; cost.visible = cv > .01; const z = .6 + scope * 1.7; box.scale.x += (Math.max(.001, cv * z) - box.scale.x) * (still ? 1 : 1 - Math.exp(-dt * 12)); box.scale.y = box.scale.z = box.scale.x; box.rotation.y = still ? .3 : .3 + .15 * s(now * 1.3); cost.position.y = .045 + box.scale.x * .042; cost.position.z = .12 + box.scale.x * .035;

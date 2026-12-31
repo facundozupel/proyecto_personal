@@ -10,7 +10,7 @@ const lado=innerWidth>600,ver_=(a,b)=>lado?a:b;
 const Z=[
 {id:'entrada',n:'Entrada',at:innerWidth/innerHeight>1.1?[-.62,3.2,1.42]:[.3,3.2,1.6],f:90},
 {id:'servicios',n:'¿Te identificas?',k:1,at:[.72,.88,1.0],pin:[.72,.88,1.35],f:ver_(35,27)},
-{id:'enfoque',n:'Enfoque',ideas:1,at:ver_([-1.2,.9,.93],[-1.12,.85,.9]),pin:[-2.75,2.6,1.25],f:ver_(38,30)},
+{id:'enfoque',n:'Enfoque',ideas:1,at:ver_([-1.2,.9,.93],[-1.12,.85,.9]),pin:[-2.42,2.85,1.2],f:ver_(38,30)},
 {id:'metodo',n:'Cómo trabajo',at:[4.15,2.38,1.55],pin:[4.1,2.38,2.2],f:28},
 {id:'para-quien',n:'Para quién',at:[-.5,.63,.8],pin:[-.42,.63,.9],f:ver_(32,26)},
 {id:'preguntas',n:'Preguntas',bot:1,at:[-.98,.8,.95],pin:[-.98,.8,1.2],f:ver_(36,26)},
@@ -95,8 +95,6 @@ const LB_=crearLibros({T,S,V,still,cam,vf:()=>vf(),ensucia:()=>{dirty=true}});LB
 const lc=document.createElement('canvas');lc.width=1790;lc.height=1270;const lt=new T.CanvasTexture(lc);lt.anisotropy=8;
 {const m=new T.Mesh(new T.PlaneGeometry(1.79,1.27),new T.MeshBasicMaterial({map:lt,transparent:true,depthWrite:false}));m.position.copy(V([-2.33,3.112,2.07]));m.renderOrder=-1;S.add(m)}
 function cartel(){const x=lc.getContext('2d'),h=document.querySelector('#entrada h1'),k=h.querySelector('span').textContent.trim(),t=h.textContent.replace(k,'').trim();x.clearRect(0,0,1790,1270);x.textBaseline='alphabetic';x.fillStyle='#55565a';x.font='500 74px Figtree,sans-serif';x.fillText(k,120,190);x.fillStyle='#161718';x.font='600 142px Figtree,sans-serif';let l='',y=370;for(const p of t.split(' ')){if(l&&(l.endsWith('.')||x.measureText(l+' '+p).width>1570)){x.fillText(l,120,y);y+=170;l=p}else l=l?l+' '+p:p}x.fillText(l,120,y);lt.needsUpdate=true}
-// Sistemas del rack: se encienden uno a uno.
-const rk=[0,1,2,3].map(i=>{const c=document.createElement('canvas');c.width=880;c.height=180;const x=c.getContext('2d');x.strokeStyle='#c1c1c3';x.shadowColor='#aeaeb0';x.shadowBlur=26;x.lineWidth=7;x.beginPath();x.roundRect(24,24,832,132,10);x.stroke();x.stroke();x.shadowBlur=0;x.fillStyle='rgba(179,179,179,.2)';x.fill();const m=new T.Mesh(new T.PlaneGeometry(.94,.192),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),blending:T.AdditiveBlending,transparent:true,depthTest:false,opacity:0}));m.position.copy(V([-2.52,2.55,.98-i*.2]));m.visible=false;S.add(m);return m}).slice(0,3);
 // Preguntas: la respuesta se lee en la hoja y el robot la demuestra.
 let rq=-1,hb=0;
 function ask(i){rq=i;const q=RQ[i],X=$('bx');bot.hacer(q?q.a:'saluda');hb=q?q.r.length/46:2;X.replaceChildren();dirty=true;if(!q)return;const B=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;X.append(b)};
@@ -183,8 +181,7 @@ $('s').oninput=e=>{test=+e.target.value;light().catch(()=>{});draw()};$('rev').o
 const size=()=>{R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;lim();dirty=true};let na=alto();addEventListener('resize',()=>{size();if(alto()!==na){na=!na;go(cur)}offs()});
 // El robot se anima siempre que está a la vista; de lejos, a menos cuadros.
 let bd=0,hi=0;function live(dt){const B=Z[cur]&&(Z[cur].bot||Z[cur].ideas);bd+=dt;if(hb>0)hb-=dt;
- if(still?bd<.5:!B&&bd<.05)return;q.copy(bot.root.position).project(cam);if(q.z<1&&Math.abs(q.x)<1.2&&Math.abs(q.y)<1.4){bot.hablar(B&&hb>0);if(mo)bot.mirar(Math.max(-1,Math.min(1,(mo[0]/innerWidth*2-1-q.x)*1.2)),Math.max(-1,Math.min(1,(mo[1]/innerHeight*2-1+q.y+.25)*.9)));if(!B&&!still&&(hi+=bd)>9){hi=0;bot.hacer('saluda')}bot.tick(Math.min(.06,bd));dirty=true}bd=0;
- const s=bot.act==='sistemas'?bot.t:-1;rk.forEach((m,i)=>{const o=s<0?0:still?1:st(0,1,(s-.4-i*.7)/.35)*(s>5?.75:.8+.2*Math.sin(s*6-i));m.visible=o>0;m.material.opacity=o});}
+ if(still?bd<.5:!B&&bd<.05)return;q.copy(bot.root.position).project(cam);if(q.z<1&&Math.abs(q.x)<1.2&&Math.abs(q.y)<1.4){bot.hablar(B&&hb>0);if(mo)bot.mirar(Math.max(-1,Math.min(1,(mo[0]/innerWidth*2-1-q.x)*1.2)),Math.max(-1,Math.min(1,(mo[1]/innerHeight*2-1+q.y+.25)*.9)));if(!B&&!still&&(hi+=bd)>9){hi=0;bot.hacer('saluda')}bot.tick(Math.min(.06,bd));dirty=true}bd=0;}
 // La vista sigue al ratón: un desvío suave sobre la posición de la zona. En pantallas táctiles se arrastra.
 let vx=0,vy=0,lx=0,ly=0;const curva=v=>Math.sign(v)*Math.pow(Math.min(1,Math.abs(v)),1.35);
 const sigue=e=>{if(still||dn||e.pointerType!=='mouse')return;vx=curva(e.clientX/innerWidth*2-1);vy=curva(e.clientY/innerHeight*2-1)};
