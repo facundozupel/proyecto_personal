@@ -17,11 +17,12 @@ export const PROBLEMAS = [
 ];
 
 // f: [x, y, z, radio x, radio y, zoom] del objeto que se ilumina al elegir el texto
+// a: lo que hace el robot mientras se lee cada idea (robot.js).
 export const ENFOQUE = [
-  { f: [-2.52, 2.56, 0.78, 6.2, 5, 40], b: 'Primero lo que ya tienes', t: 'Antes de proponer software nuevo, busco cómo sacarle más provecho a tus herramientas actuales.' },
-  { f: [-2.305, 2.54, 0.78, 2.6, 4.6, 30], b: 'Soluciones que tu equipo pueda modificar', t: 'Prefiero soluciones cercanas a los usuarios, que se puedan ajustar sin depender siempre de un desarrollador.' },
-  { f: [-0.64, 1.09, 0.79, 4.6, 2, 30], b: 'Tecnología a la medida del problema', t: 'A veces basta una automatización simple y otras veces hace falta desarrollo o infraestructura propia. Lo decide el problema.' },
-  { f: [-3.72, 2.05, 0.95, 6.5, 10.5, 46], b: 'Visión de escalabilidad', t: 'Cada solución se piensa para crecer con tu operación, no solo para resolver el problema de hoy.' },
+  { a: 'sistemas', b: 'Primero lo que ya tienes', t: 'Antes de proponer software nuevo, busco cómo sacarle más provecho a tus herramientas actuales.' },
+  { a: 'pieza', b: 'Soluciones que tu equipo pueda modificar', t: 'Prefiero soluciones cercanas a los usuarios, que se puedan ajustar sin depender siempre de un desarrollador.' },
+  { a: 'medida', b: 'Tecnología a la medida del problema', t: 'A veces basta una automatización simple y otras veces hace falta desarrollo o infraestructura propia. Lo decide el problema.' },
+  { a: 'crece', b: 'Visión de escalabilidad', t: 'Cada solución se piensa para crecer con tu operación, no solo para resolver el problema de hoy.' },
 ];
 
 export const METODO = [
