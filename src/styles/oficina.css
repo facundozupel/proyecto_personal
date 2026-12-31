@@ -62,7 +62,7 @@ summary{font-size:14px;color:#cbcbcd;cursor:pointer;padding:8px 0 4px}#s{width:1
 @media(prefers-reduced-motion:no-preference){&.dentro #pins i{animation:late 2.8s calc(var(--n)*-.62s) ease-in-out infinite}&.dentro #pins i::before,&.dentro #pins i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #fff;opacity:0;animation:onda 2.8s calc(var(--n)*-.62s) cubic-bezier(.2,.6,.35,1) infinite}&.dentro #pins i::after{animation-delay:calc(var(--n)*-.62s + .5s)}
 &.dentro.en0 #pins button:not(.k) span{animation:nombre 16s calc(1.2s + var(--n)*2s) infinite}#pins button:is(:hover,:focus-visible) span{animation:none!important}}
 #pins span{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);padding:2px 9px;font-size:14px;white-space:nowrap;opacity:0;border-radius:6px}
-#pins button:hover span,#pins button:focus-visible span,#pins .k span{opacity:1}
+#pins button:hover span,#pins button:focus-visible span,#pins .k span{opacity:1}#pins .k span{transform:translateX(-80%)}
 .it{display:block;width:calc(100% + 24px);margin:0 -12px 2px;padding:9px 12px;border:0;border-radius:8px;background:none;text-align:left;line-height:1.4}.it h3{display:block;font-weight:600;color:#b9babd}.it[data-f]:not([aria-pressed=true]):hover{background:rgba(204,204,204,.1)}.it[aria-pressed=true]{background:#f3f2ef;color:#272729}.it[aria-pressed=true] h3{color:#55565a}#side h2+.it{margin-top:-2px}
 #side .pr li{margin:4px 0}#side .pr h3{margin-top:12px}
 /* Puerta cerrada mientras carga: calza con el primer cuadro de la escena 3D que la abre. */
